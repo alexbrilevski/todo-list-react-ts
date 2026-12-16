@@ -33,13 +33,10 @@ export type LoginParams = {
 
 const requestSettings = {
   withCredentials: true,
-  headers: {
-    'API-KEY': '07a6853a-00ae-46be-89bd-7635822fedbc',
-  },
 };
 
 const baseInstance = axios.create({
-  baseURL: 'https://social-network.samuraijs.com/api/1.1/',
+  baseURL: 'http://localhost:5000/api/v1/',
   ...requestSettings,
 });
 

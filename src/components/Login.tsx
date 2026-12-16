@@ -59,14 +59,9 @@ const Login = () => {
         <form onSubmit={formik.handleSubmit}>
           <FormControl>
             <FormLabel>
-              <p>To log in get registered
-                <a href={'https://social-network.samuraijs.com/'}
-                  target={'_blank'}> here
-                </a>
-              </p>
-              <p>or use common test account credentials:</p>
-              <p>Email: free@samuraijs.com</p>
-              <p>Password: free</p>
+              <p>Use the test account credentials to log in:</p>
+              <p>Email: test@example.com</p>
+              <p>Password: test</p>
             </FormLabel>
             <FormGroup>
               <TextField
