@@ -1,7 +1,7 @@
 import {
   type DomainTask,
   type TaskType
-} from '../types/task';
+} from '@/features/todolists/types/task';
 import {
   TODOLIST_ACTION_TYPES,
   type AddTodoListAction,
@@ -9,11 +9,11 @@ import {
   type RemovedTodoListAction,
   type SetTodoListsAction
 } from './todoListsReducer';
-import { todoListsApi, type UpdateTaskRequestData } from '../api/todoListsApi';
-import type { AppThunk } from '../../../app/store';
-import { setAppStatusAC } from '../../../app/appReducer';
-import type { RequestStatus } from '../../../common/types/requestStatus';
-import { handleRequestError, handleResponseError } from '../../../common/utils/errorUtils';
+import { todoListsApi, type UpdateTaskRequestData } from '@/features/todolists/api/todoListsApi';
+import type { AppThunk } from '@/app/store';
+import { setAppStatusAC } from '@/app/appReducer';
+import type { RequestStatus } from '@/common/types/requestStatus';
+import { handleRequestError, handleResponseError } from '@/common/utils/errorUtils';
 
 const TASK_ACTION_TYPES = {
   SET_TAKS: 'task/SET_TASKS',

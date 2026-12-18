@@ -1,7 +1,7 @@
-import { baseInstance } from '../../../common/api/instance';
-import type { ResponseData } from '../../../common/api/types';
-import type { TodoListType } from '../types/todo';
-import type { TaskType, TaskPriority, TaskStatus } from '../types/task';
+import { baseInstance } from '@/common/api/instance';
+import type { ResponseData } from '@/common/api/types';
+import type { TodoListType } from '@/features/todolists/types/todo';
+import type { TaskType, TaskPriority, TaskStatus } from '@/features/todolists/types/task';
 
 type GetTasksResponseData = {
   items: Array<TaskType>,

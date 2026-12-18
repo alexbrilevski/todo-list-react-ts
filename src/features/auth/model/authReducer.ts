@@ -1,8 +1,8 @@
-import { authAPI, type LoginParams } from "../api/authApi";
-import { handleRequestError, handleResponseError } from "../../../common/utils/errorUtils";
-import { setAppStatusAC } from "../../../app/appReducer";
-import type { AppThunk } from "../../../app/store";
-import { clearTodoListsDataAC } from "../../todolists/model/todoListsReducer";
+import { authAPI, type LoginParams } from "@/features/auth/api/authApi";
+import { handleRequestError, handleResponseError } from "@/common/utils/errorUtils";
+import { setAppStatusAC } from "@/app/appReducer";
+import type { AppThunk } from "@/app/store";
+import { clearTodoListsDataAC } from "@/features/todolists/model/todoListsReducer";
 
 const AUTH_ACTION_TYPES = {
   LOGIN: "login/SET-IS-LOGGED-IN",

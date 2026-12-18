@@ -1,4 +1,4 @@
-import type { RequestStatus } from "../../../common/types/requestStatus";
+import type { RequestStatus } from "@/common/types/requestStatus";
 
 export const TaskStatuses = {
   New: 0,

@@ -1,7 +1,7 @@
-import { authAPI } from "../features/auth/api/authApi";
-import type { RequestStatus } from "../common/types/requestStatus";
-import { handleRequestError, handleResponseError } from "../common/utils/errorUtils";
-import { setIsLoggedInAC } from "../features/auth/model/authReducer";
+import { authAPI } from "@/features/auth/api/authApi";
+import type { RequestStatus } from "@/common/types/requestStatus";
+import { handleRequestError, handleResponseError } from "@/common/utils/errorUtils";
+import { setIsLoggedInAC } from "@/features/auth/model/authReducer";
 import type { AppThunk } from "./store";
 
 const APP_ACTION_TYPES = {

@@ -1,4 +1,4 @@
-import type { RequestStatus } from "../common/types/requestStatus";
+import type { RequestStatus } from "@/common/types/requestStatus";
 import { appReducer, setAppErrorAC, setAppStatusAC, type AppState } from "./appReducer";
 
 let startState: AppState;

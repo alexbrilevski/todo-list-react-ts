@@ -1,5 +1,5 @@
-import { baseInstance } from '../../../common/api/instance';
-import type { ResponseData } from '../../../common/api/types';
+import { baseInstance } from '@/common/api/instance';
+import type { ResponseData } from '@/common/api/types';
 
 export type LoginParams = {
   email: string,

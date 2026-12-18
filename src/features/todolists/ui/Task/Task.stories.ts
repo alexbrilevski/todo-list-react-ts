@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 
 import Task from "./Task";
-import { TaskPriorities, TaskStatuses } from "../../types/task";
+import { TaskPriorities, TaskStatuses } from "@/features/todolists/types/task";
 
 const meta = {
   title: "TodoList/Task",

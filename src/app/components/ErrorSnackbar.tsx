@@ -1,8 +1,8 @@
 import { forwardRef, type SyntheticEvent } from 'react';
 import Snackbar from '@mui/material/Snackbar';
 import MuiAlert, { type AlertProps } from '@mui/material/Alert';
-import { useAppDispatch, useAppSelector } from '../hooks';
-import { setAppErrorAC } from '../appReducer';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { setAppErrorAC } from '@/app/appReducer';
 
 const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   props, ref,

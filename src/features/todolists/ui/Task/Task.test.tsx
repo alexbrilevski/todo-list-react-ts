@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import Task from "./Task";
-import { TaskPriorities, TaskStatuses, type DomainTask } from "../../types/task";
+import { TaskPriorities, TaskStatuses, type DomainTask } from "@/features/todolists/types/task";
 
 describe('Task component', () => {
   it("Completed state matches the snapshot", () => {

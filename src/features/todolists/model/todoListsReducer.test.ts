@@ -7,8 +7,8 @@ import {
   setTodoListsAC,
   todoListsReducer
 } from './todoListsReducer';
-import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '../types/todo';
-import type { RequestStatus } from '../../../common/types/requestStatus';
+import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
+import type { RequestStatus } from '@/common/types/requestStatus';
 import { v1 } from 'uuid';
 
 let todoListId1: string;

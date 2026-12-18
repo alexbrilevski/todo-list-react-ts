@@ -1,4 +1,4 @@
-import type { RequestStatus } from "../../../common/types/requestStatus";
+import type { RequestStatus } from "@/common/types/requestStatus";
 
 export type TodoListFilterValues = 'all' | 'active' | 'completed';
 

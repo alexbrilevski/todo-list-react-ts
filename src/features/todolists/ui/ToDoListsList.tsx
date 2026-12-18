@@ -1,24 +1,24 @@
 import { useCallback, useEffect, type FC } from "react";
 import { Navigate } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "../../../app/hooks";
-import type { TodoListDomainType, TodoListFilterValues } from "../types/todo";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import type { TodoListDomainType, TodoListFilterValues } from "@/features/todolists/types/todo";
 import {
   addTaskTC,
   deleteTaskTC,
   updateTaskTC,
   type TasksStateType
-} from "../model/tasksReducer";
-import type { TaskStatus } from "../types/task";
+} from "@/features/todolists/model/tasksReducer";
+import type { TaskStatus } from "@/features/todolists/types/task";
 import {
   addTodoListTC,
   changeTodoListFilterAC,
   changeTodoListTitleTC,
   fetchTodoLists,
   removeTodoListTC
-} from "../model/todoListsReducer";
+} from "@/features/todolists/model/todoListsReducer";
 import { Grid, Paper } from "@mui/material";
 import ToDoList from "./ToDoList";
-import AddItemForm from "../../../common/components/AddItemForm/AddItemForm";
+import AddItemForm from "@/common/components/AddItemForm/AddItemForm";
 
 type ToDoListsListProps = {
   isDemo?: boolean,

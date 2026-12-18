@@ -1,6 +1,6 @@
 import { memo, useCallback, type FC, type ChangeEvent } from 'react';
-import { TaskStatuses, type TaskStatus, type DomainTask } from '../../types/task';
-import EditableSpan from '../../../../common/components/EditableSpan/EditableSpan';
+import { TaskStatuses, type TaskStatus, type DomainTask } from '@/features/todolists/types/task';
+import EditableSpan from '@/common/components/EditableSpan/EditableSpan';
 import { Checkbox, IconButton } from '@mui/material';
 import { Delete } from '@mui/icons-material';
 

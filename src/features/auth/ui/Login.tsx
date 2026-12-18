@@ -10,8 +10,8 @@ import {
   TextField
 } from "@mui/material";
 import { useFormik } from "formik";
-import { useAppSelector, useAppDispatch } from "../../../app/hooks";
-import { loginTC } from "../model/authReducer";
+import { useAppSelector, useAppDispatch } from "@/app/hooks";
+import { loginTC } from "@/features/auth/model/authReducer";
 
 type FormikErrorType = {
   email?: string

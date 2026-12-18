@@ -3,8 +3,8 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import ErrorSnackbar from './components/ErrorSnackbar';
 import AppHeader from './components/AppHeader';
 import { CircularProgress, Container } from '@mui/material';
-import ToDoListsList from '../features/todolists/ui/ToDoListsList';
-import Login from '../features/auth/ui/Login';
+import ToDoListsList from '@/features/todolists/ui/ToDoListsList';
+import Login from '@/features/auth/ui/Login';
 import { useAppDispatch, useAppSelector } from './hooks';
 import { initializeAppTC } from './appReducer';
 

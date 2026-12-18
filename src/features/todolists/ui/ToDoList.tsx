@@ -1,9 +1,9 @@
 import { memo, useCallback, type FC } from 'react';
-import { TaskStatuses, type TaskStatus, type DomainTask } from '../types/task';
-import type { TodoListDomainType, TodoListFilterValues } from '../types/todo';
-import AddItemForm from '../../../common/components/AddItemForm/AddItemForm';
+import { TaskStatuses, type TaskStatus, type DomainTask } from '@/features/todolists/types/task';
+import type { TodoListDomainType, TodoListFilterValues } from '@/features/todolists/types/todo';
+import AddItemForm from '@/common/components/AddItemForm/AddItemForm';
 import Task from './Task/Task';
-import EditableSpan from '../../../common/components/EditableSpan/EditableSpan';
+import EditableSpan from '@/common/components/EditableSpan/EditableSpan';
 import { Button, IconButton } from '@mui/material';
 import { Delete } from '@mui/icons-material';
 

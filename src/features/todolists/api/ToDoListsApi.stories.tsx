@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { todoListsApi, type UpdateTaskRequestData } from './todoListsApi';
-import type { TaskPriority, TaskStatus } from '../types/task';
+import type { TaskPriority, TaskStatus } from '@/features/todolists/types/task';
 
 export default {
   title: 'TodoList/API',

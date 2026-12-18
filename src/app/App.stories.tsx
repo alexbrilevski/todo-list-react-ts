@@ -4,10 +4,10 @@ import { applyMiddleware, combineReducers, createStore } from "redux";
 import { Provider } from "react-redux";
 import { thunk } from "redux-thunk";
 import { appReducer } from "./appReducer";
-import { todoListsReducer } from "../features/todolists/model/todoListsReducer";
-import { tasksReducer } from "../features/todolists/model/tasksReducer";
+import { todoListsReducer } from "@/features/todolists/model/todoListsReducer";
+import { tasksReducer } from "@/features/todolists/model/tasksReducer";
 import type { RootState } from "./store";
-import { TaskPriorities, TaskStatuses } from "../features/todolists/types/task";
+import { TaskPriorities, TaskStatuses } from "@/features/todolists/types/task";
 
 import App from "./App";
 

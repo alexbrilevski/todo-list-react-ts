@@ -7,10 +7,10 @@ import {
   type TasksStateType,
   changeTaskEntityStatusAC
 } from './tasksReducer';
-import type { TodoListDomainType, TodoListType } from '../types/todo';
+import type { TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
 import { addTodoListAC, removeTodoListAC, setTodoListsAC, todoListsReducer } from './todoListsReducer';
-import type { RequestStatus } from '../../../common/types/requestStatus';
-import { TaskPriorities, TaskStatuses, type TaskType } from '../types/task';
+import type { RequestStatus } from '@/common/types/requestStatus';
+import { TaskPriorities, TaskStatuses, type TaskType } from '@/features/todolists/types/task';
 import { v1 } from 'uuid';
 
 const todoListId1: string = 'todoListId1';

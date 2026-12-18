@@ -1,9 +1,9 @@
-import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '../types/todo';
-import { todoListsApi } from '../api/todoListsApi';
-import { setAppStatusAC } from '../../../app/appReducer';
-import type { RequestStatus } from '../../../common/types/requestStatus';
-import { handleRequestError, handleResponseError } from '../../../common/utils/errorUtils';
-import type { AppThunk } from '../../../app/store';
+import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
+import { todoListsApi } from '@/features/todolists/api/todoListsApi';
+import { setAppStatusAC } from '@/app/appReducer';
+import type { RequestStatus } from '@/common/types/requestStatus';
+import { handleRequestError, handleResponseError } from '@/common/utils/errorUtils';
+import type { AppThunk } from '@/app/store';
 import { fetchTasks } from './tasksReducer';
 
 export const TODOLIST_ACTION_TYPES = {
