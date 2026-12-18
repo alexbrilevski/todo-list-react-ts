@@ -70,11 +70,23 @@ Storybook tests need a browser: run `yarn playwright install chromium` once.
 
 ```
 src/
-  api/          API requests
-  components/   app components, with reusable ones in UI/
-  models/       shared types
-  store/        reducers, thunks and reducer tests
-  stories/      Storybook stories
-  tests/        component snapshot tests
-  utils/        error handling helpers
+  app/                 root App component, store, typed hooks, app-level reducer
+    components/        app-wide components (AppHeader, ErrorSnackbar)
+  common/              code shared across features
+    api/               axios instance and common response types
+    components/        reusable UI components with their tests (AddItemForm, EditableSpan)
+    types/             shared types
+    utils/             error handling helpers
+  features/            one folder per feature
+    auth/
+      api/             auth API requests
+      model/           reducer and thunks
+      ui/              Login page
+    todolists/
+      api/             todolists and tasks API requests
+      model/           reducers, thunks and reducer tests
+      types/           todolist and task types
+      ui/              todolists page, ToDoList and Task components (+ tests)
+  stories/             Storybook stories
+  tests/               test setup
 ```
