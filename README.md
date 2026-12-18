@@ -91,4 +91,4 @@ src/
   tests/               test setup
 ```
 
-Imports from another folder use the `@/` alias for `src/` (e.g. `@/app/hooks`). See [docs/architecture.md](docs/architecture.md) for the architecture guidelines and roadmap.
+Imports from another folder use the `@/` alias for `src/` (e.g. `@/app/hooks`).
