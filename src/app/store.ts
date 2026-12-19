@@ -1,13 +1,14 @@
-import { combineReducers, createStore, applyMiddleware } from 'redux';
+import { combineReducers } from 'redux';
+import { configureStore } from '@reduxjs/toolkit';
 import { appReducer, type AppActions } from './appReducer';
 import { authReducer, type AuthActions } from '@/features/auth/model/authReducer';
 import { todoListsReducer, type TodoListActions } from '@/features/todolists/model/todoListsReducer';
 import { tasksReducer, type TaskActions } from '@/features/todolists/model/tasksReducer';
-import { thunk, type ThunkAction, type ThunkDispatch } from 'redux-thunk';
+import { type ThunkAction, type ThunkDispatch } from 'redux-thunk';
 
-export type RootState = ReturnType<typeof rootReducer>;
+export type RootState = ReturnType<typeof store.getState>;
 export type RootAction = AppActions | AuthActions | TodoListActions | TaskActions;
-export type AppDispatch = ThunkDispatch<RootState, unknown, RootAction>;
+export type AppDispatch = typeof store.dispatch;
 export type AppThunk<ReturnType = void> = ThunkAction<ReturnType, RootState, unknown, RootAction>;
 
 const rootReducer = combineReducers({
@@ -17,4 +18,6 @@ const rootReducer = combineReducers({
   tasks: tasksReducer,
 });
 
-export const store = createStore(rootReducer, undefined, applyMiddleware(thunk));
+export const store = configureStore({
+  reducer: rootReducer,
+});
