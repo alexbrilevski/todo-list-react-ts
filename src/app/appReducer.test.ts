@@ -13,7 +13,7 @@ beforeEach(() => {
 
 test("App status is set to state correctly", () => {
   const newStatus: RequestStatus = "loading";
-  const endState = appReducer(startState, setAppStatusAC({ status: newStatus }));
+  const endState = appReducer(startState, setAppStatusAC(newStatus));
 
   expect(startState.status).toBe("idle");
   expect(endState.status).toBe(newStatus);
@@ -21,7 +21,7 @@ test("App status is set to state correctly", () => {
 
 test("Correct error message should be set to state", () => {
   const error: string | null = "Some error";
-  const endState = appReducer(startState, setAppErrorAC({ error }));
+  const endState = appReducer(startState, setAppErrorAC(error));
 
   expect(startState.error).toBe(null);
   expect(endState.error).toBe(error);

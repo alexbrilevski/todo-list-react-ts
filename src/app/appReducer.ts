@@ -31,7 +31,7 @@ export const initializeAppTC = (): AppThunk => {
         } else {
           handleResponseError(response.data, dispatch);
         }
-        dispatch(setAppIsInitialized({ isInitialized: true }));
+        dispatch(setAppIsInitialized(true));
       })
       .catch(error => {
         handleRequestError(error, dispatch);
@@ -43,14 +43,14 @@ const appSlice = createSlice({
   name: 'app',
   initialState: initState,
   reducers: {
-    setAppIsInitialized(state, action: PayloadAction<{ isInitialized: boolean }>) {
-      state.isInitialized = action.payload.isInitialized;
+    setAppIsInitialized(state, action: PayloadAction<boolean>) {
+      state.isInitialized = action.payload;
     },
-    setAppStatusAC(state, action: PayloadAction<{ status: RequestStatus }>) {
-      state.status = action.payload.status;
+    setAppStatusAC(state, action: PayloadAction<RequestStatus>) {
+      state.status = action.payload;
     },
-    setAppErrorAC(state, action: PayloadAction<{ error: string | null }>) {
-      state.error = action.payload.error;
+    setAppErrorAC(state, action: PayloadAction<string | null>) {
+      state.error = action.payload;
     },
   }
 });
