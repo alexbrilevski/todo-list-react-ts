@@ -4,7 +4,7 @@ import { appReducer, type AppActions } from './appReducer';
 import { authReducer, type AuthActions } from '@/features/auth/model/authReducer';
 import { todoListsReducer, type TodoListActions } from '@/features/todolists/model/todoListsReducer';
 import { tasksReducer, type TaskActions } from '@/features/todolists/model/tasksReducer';
-import { type ThunkAction, type ThunkDispatch } from 'redux-thunk';
+import { type ThunkAction } from 'redux-thunk';
 
 export type RootState = ReturnType<typeof store.getState>;
 export type RootAction = AppActions | AuthActions | TodoListActions | TaskActions;
