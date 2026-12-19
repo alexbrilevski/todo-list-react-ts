@@ -1,9 +1,9 @@
+import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { authAPI, type LoginParams } from "@/features/auth/api/authApi";
 import { handleRequestError, handleResponseError } from "@/common/utils/errorUtils";
 import { setAppStatusAC } from "@/app/appReducer";
-import type { AppThunk } from "@/app/store";
 import { clearTodoListsDataAC } from "@/features/todolists/model/todoListsReducer";
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { FieldError } from "@/common/api/types";
 
 type AuthState = {
   isLoggedIn: boolean,
@@ -15,45 +15,6 @@ const initialState: AuthState = {
   isLoggedIn: false,
 };
 
-export const loginTC = (data: LoginParams): AppThunk => {
-  return (dispatch) => {
-    dispatch(setAppStatusAC("loading"));
-    authAPI
-      .login(data)
-      .then((response) => {
-        if (response.data.resultCode === 0) {
-          dispatch(clearTodoListsDataAC());
-          dispatch(setIsLoggedInAC(true));
-          dispatch(setAppStatusAC("succeeded"));
-        } else {
-          handleResponseError(response.data, dispatch);
-        }
-      })
-      .catch((error) => {
-        handleRequestError(error, dispatch);
-      });
-  };
-};
-
-export const logoutTC = (): AppThunk => {
-  return (dispatch) => {
-    dispatch(setAppStatusAC("loading"));
-    authAPI
-      .logout()
-      .then((response) => {
-        if (response.data.resultCode === 0) {
-          dispatch(setIsLoggedInAC(false));
-          dispatch(setAppStatusAC("succeeded"));
-        } else {
-          handleResponseError(response.data, dispatch);
-        }
-      })
-      .catch((error) => {
-        handleRequestError(error, dispatch);
-      });
-  };
-};
-
 const authSlice = createSlice({
   name: 'auth',
   initialState,
@@ -62,7 +23,70 @@ const authSlice = createSlice({
       state.isLoggedIn = action.payload;
     },
   },
+  extraReducers: builder => {
+    builder
+      .addCase(loginTC.fulfilled, state => {
+        state.isLoggedIn = true;
+      })
+      .addCase(logoutTC.fulfilled, state => {
+        state.isLoggedIn = false;
+      });
+  },
 });
 
 export const authReducer = authSlice.reducer;
 export const { setIsLoggedInAC } = authSlice.actions;
+
+export const loginTC =
+  createAsyncThunk<undefined, LoginParams, { rejectValue: { errors: Array<string>, fieldsErrors?: Array<FieldError> } }>(
+    'auth/login', async (params, { dispatch, rejectWithValue }
+    ) => {
+    dispatch(setAppStatusAC("loading"));
+
+    try {
+      const response = await authAPI.login(params);
+
+      if (response.data.resultCode === 0) {
+        dispatch(clearTodoListsDataAC());
+        dispatch(setAppStatusAC("succeeded"));
+
+        return;
+      } else {
+        handleResponseError(response.data, dispatch);
+
+        return rejectWithValue({
+          errors: response.data.messages,
+          fieldsErrors: response.data.fieldsErrors,
+        });
+      }
+    } catch (error) {
+      handleRequestError(error as { message: string }, dispatch);
+
+      return rejectWithValue({
+        errors: [(error as { message: string }).message],
+        fieldsErrors: undefined,
+      });
+    }
+  });
+
+export const logoutTC = createAsyncThunk('auth/logout', async (_, { dispatch, rejectWithValue }) => {
+  dispatch(setAppStatusAC("loading"));
+
+  try {
+    const response = await authAPI.logout();
+    if (response.data.resultCode === 0) {
+      dispatch(setIsLoggedInAC(false));
+      dispatch(setAppStatusAC("succeeded"));
+
+      return;
+    } else {
+      handleResponseError(response.data, dispatch);
+
+      return rejectWithValue({});
+    }
+  } catch (error) {
+    handleRequestError(error as { message: string }, dispatch);
+
+    return rejectWithValue({});
+  }
+});

@@ -9,15 +9,17 @@ import {
   Grid,
   TextField
 } from "@mui/material";
-import { useFormik } from "formik";
+import { useFormik, type FormikHelpers } from "formik";
 import { useAppSelector, useAppDispatch } from "@/app/hooks";
 import { loginTC } from "@/features/auth/model/authReducer";
 
-type FormikErrorType = {
-  email?: string
-  password?: string
-  rememberMe?: boolean
-};
+type FormValues = {
+  email: string,
+  password: string,
+  rememberMe: boolean,
+}
+
+type LoginError = Partial<FormValues>;
 
 const Login = () => {
   const isLoggedIn = useAppSelector<boolean>(state => state.auth.isLoggedIn);
@@ -30,7 +32,7 @@ const Login = () => {
       rememberMe: false,
     },
     validate: (values) => {
-      const errors: FormikErrorType = {};
+      const errors: LoginError = {};
       if (!values.email) {
         errors.email = "Email is required";
       } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i.test(values.email)) {
@@ -43,14 +45,21 @@ const Login = () => {
       }
       return errors;
     },
-    onSubmit: (values) => {
-      dispatch(loginTC(values));
-      formik.resetForm();
+    onSubmit: async (values: FormValues, formikHelpers: FormikHelpers<FormValues>) => {
+      const action = await dispatch(loginTC(values));
+      if (loginTC.rejected.match(action)) {
+        if (action.payload?.fieldsErrors?.length) {
+          const error = action.payload.fieldsErrors[0];
+          formikHelpers.setFieldError(error.field, error.error);
+        }
+      } else {
+        formik.resetForm();
+      }
     },
   });
 
   if (isLoggedIn) {
-    return <Navigate to="/"/>
+    return <Navigate to="/" />
   }
 
   return (
