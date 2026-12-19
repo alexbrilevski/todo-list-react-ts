@@ -41,7 +41,7 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
   }, []);
 
   const changeTodoListTitle = useCallback((id: string, title: string) => {
-    dispatch(changeTodoListTitleTC(id, title));
+    dispatch(changeTodoListTitleTC({id, title}));
   }, []);
 
   const changeTodoListFilter = useCallback((id: string, filter: TodoListFilterValues) => {

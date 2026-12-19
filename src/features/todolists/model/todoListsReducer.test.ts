@@ -1,10 +1,10 @@
 import {
-  addTodoListAC,
+  addTodoListTC,
   changeTodoListEntityStatusAC,
   changeTodoListFilterAC,
-  changeTodoListTitleAC,
-  removeTodoListAC,
-  setTodoListsAC,
+  changeTodoListTitleTC,
+  fetchTodoLists,
+  removeTodoListTC,
   todoListsReducer
 } from './todoListsReducer';
 import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
@@ -40,18 +40,20 @@ beforeEach(() => {
 });
 
 test('Todo list is correctly added', () => {
-  const newTodo: TodoListType = { id: v1(), title: "New Todolist", addedDate: "", order: 0 };
-  const action = addTodoListAC(newTodo);
+  const newTodoTitle = "New Todolist";
+  const newTodo: TodoListType = { id: v1(), title: newTodoTitle, addedDate: "", order: 0 };
+  const action = addTodoListTC.fulfilled(newTodo, "request_ID", newTodoTitle);
 
   const endState = todoListsReducer(startState, action);
 
   expect(endState.length).toBe(3);
-  expect(endState[0].title).toBe(newTodo.title);
+  expect(endState[0].title).toBe(newTodoTitle);
 });
 
 test('Todo list title changes correctly', () => {
   const newTodolistTitle = "New Todolist";
-  const action = changeTodoListTitleAC({ id: todoListId2, title: newTodolistTitle });
+  const actionParams = { id: todoListId2, title: newTodolistTitle };
+  const action = changeTodoListTitleTC.fulfilled(actionParams, "request_ID", actionParams);
 
   const endState = todoListsReducer(startState, action);
 
@@ -71,7 +73,7 @@ test('Todo list filter changes correctly', () => {
 
 
 test('Todo list is correctly removed', () => {
-  const action = removeTodoListAC(todoListId1);
+  const action = removeTodoListTC.fulfilled(todoListId1, "request_ID", todoListId1);
 
   const endState = todoListsReducer(startState, action);
 
@@ -80,7 +82,7 @@ test('Todo list is correctly removed', () => {
 });
 
 test('Todo lists are set correctly to app state', () => {
-  const action = setTodoListsAC(startState);
+  const action = fetchTodoLists.fulfilled(startState, "request_ID");
   const endState = todoListsReducer([], action);
 
   expect(endState.length).toBe(2);

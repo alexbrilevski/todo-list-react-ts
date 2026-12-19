@@ -8,7 +8,7 @@ import {
   changeTaskEntityStatusAC
 } from './tasksReducer';
 import type { TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
-import { addTodoListAC, removeTodoListAC, setTodoListsAC, todoListsReducer } from './todoListsReducer';
+import { addTodoListTC, fetchTodoLists, removeTodoListTC, todoListsReducer } from './todoListsReducer';
 import type { RequestStatus } from '@/common/types/requestStatus';
 import { TaskPriorities, TaskStatuses, type TaskType } from '@/features/todolists/types/task';
 import { v1 } from 'uuid';
@@ -149,7 +149,7 @@ test('Task is correctly removed from specified Todo list', () => {
 test('Property with an empty array is added to state when a new Todo list is added', () => {
   const newTodo: TodoListType = { id: v1(), title: "New Todo list", addedDate: "", order: 0 };
 
-  const action = addTodoListAC(newTodo);
+  const action = addTodoListTC.fulfilled(newTodo, "request_ID", newTodo.title);
 
   const endState = tasksReducer(startState, action);
 
@@ -168,7 +168,7 @@ test('Todo list Ids added to Todo lists and Tasks state is equal', () => {
   const startTodoListsState: Array<TodoListDomainType> = [];
   const newTodo: TodoListType = { id: v1(), title: "New Todo list", addedDate: "", order: 0 };
 
-  const action = addTodoListAC(newTodo);
+  const action = addTodoListTC.fulfilled(newTodo, "request_ID", newTodo.title);
 
   const endTasksState = tasksReducer(startTasksState, action);
   const endTodoListsState = todoListsReducer(startTodoListsState, action);
@@ -182,7 +182,7 @@ test('Todo list Ids added to Todo lists and Tasks state is equal', () => {
 });
 
 test('Property with specified Todo list Id should be deleted from state', () => {
-  const action = removeTodoListAC(todoListId2);
+  const action = removeTodoListTC.fulfilled(todoListId2, "request_ID", todoListId2);;
 
   const endState = tasksReducer(startState, action);
   const keys = Object.keys(endState);;
@@ -192,10 +192,11 @@ test('Property with specified Todo list Id should be deleted from state', () => 
 });
 
 test('Empty tasks arrays are added to state correctly when todo lists are set', () => {
-  const action = setTodoListsAC([
+  const todos = [
     { id: todoListId1, title: "What to learn", addedDate: "", order: 0 },
     { id: todoListId2, title: "What to buy", addedDate: "", order: 0 },
-  ]);
+  ];
+  const action = fetchTodoLists.fulfilled(todos, "request_ID");
 
   const endState = tasksReducer({}, action);
   const keys = Object.keys(endState);

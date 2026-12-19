@@ -4,14 +4,11 @@ import {
   type TaskType
 } from '@/features/todolists/types/task';
 import {
-  addTodoListAC,
+  addTodoListTC,
   clearTodoListsDataAC,
-  removeTodoListAC,
-  setTodoListsAC,
-  type AddTodoListAction,
+  fetchTodoLists,
+  removeTodoListTC,
   type ClearTodoListsDataAction,
-  type RemovedTodoListAction,
-  type SetTodoListsAction
 } from './todoListsReducer';
 import { todoListsApi, type UpdateTaskRequestData } from '@/features/todolists/api/todoListsApi';
 import type { AppThunk } from '@/app/store';
@@ -36,9 +33,6 @@ export type TaskActions =
   UpdateTaskAction |
   RemovedTaskAction |
   ReturnType<typeof changeTaskEntityStatusAC> |
-  SetTodoListsAction |
-  AddTodoListAction |
-  RemovedTodoListAction |
   ClearTodoListsDataAction;
 
 const initState: TasksStateType = {};
@@ -145,13 +139,13 @@ const tasksSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(setTodoListsAC, (state, action) => {
+    builder.addCase(fetchTodoLists.fulfilled, (state, action) => {
       action.payload.forEach(todo => state[todo.id] = []);
     });
-    builder.addCase(addTodoListAC, (state, action) => {
+    builder.addCase(addTodoListTC.fulfilled, (state, action) => {
       state[action.payload.id] = [];
     });
-    builder.addCase(removeTodoListAC, (state, action) => {
+    builder.addCase(removeTodoListTC.fulfilled, (state, action) => {
       delete state[action.payload];
     });
     builder.addCase(clearTodoListsDataAC, () => {
