@@ -1,11 +1,11 @@
 import {
-  addTaskAC,
-  updateTaskAC,
-  removeTaskAC,
-  setTasksAC,
   tasksReducer,
   type TasksStateType,
-  changeTaskEntityStatusAC
+  changeTaskEntityStatusAC,
+  fetchTasks,
+  addTaskTC,
+  updateTaskTC,
+  deleteTaskTC
 } from './tasksReducer';
 import type { TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
 import { addTodoListTC, fetchTodoLists, removeTodoListTC, todoListsReducer } from './todoListsReducer';
@@ -72,7 +72,7 @@ test('Task is correctly added to specified Todo list', () => {
     addedDate: '',
     order: 0,
   };
-  const action = addTaskAC(newTask);
+  const action = addTaskTC.fulfilled(newTask, "request_ID", { todoId, title: newTaskTitle });
 
   const endState = tasksReducer(startState, action);
 
@@ -87,7 +87,8 @@ test('Task title changes correctly in specified Todo list', () => {
   const todoId = 'todoListId2';
   const taskId = '2';
   const newTaskTitle = 'Coffee';
-  const action = updateTaskAC({ todoId, taskId, model: { title: newTaskTitle } });
+  const actionParams = { todoId, taskId, model: { title: newTaskTitle } };
+  const action = updateTaskTC.fulfilled(actionParams, "request_ID", actionParams);
 
   const endState = tasksReducer(startState, action);
 
@@ -99,7 +100,8 @@ test('Task status changes correctly in specified Todo list', () => {
   const todoId = todoListId2;
   const taskId = '2';
   const status = TaskStatuses.New;
-  const action = updateTaskAC({ todoId, taskId, model: { status } });
+  const actionParams = { todoId, taskId, model: { status } };
+  const action = updateTaskTC.fulfilled(actionParams, "request_ID", actionParams);
 
   const endState = tasksReducer(startState, action);
 
@@ -107,9 +109,9 @@ test('Task status changes correctly in specified Todo list', () => {
   expect(endState[todoId][1].status).toBe(status);
 });
 
-
 test('Task is correctly removed from specified Todo list', () => {
-  const action = removeTaskAC({ todoId: todoListId2, taskId: '2' });
+  const actionParams = { todoId: todoListId2, taskId: '2' };
+  const action = deleteTaskTC.fulfilled(actionParams, "request_ID", actionParams);
 
   const endState = tasksReducer(startState, action);
 
@@ -207,7 +209,11 @@ test('Empty tasks arrays are added to state correctly when todo lists are set', 
 });
 
 test('Tasks for specific todo list are set to app state correctly', () => {
-  const action = setTasksAC({ todoId: todoListId1, tasks: startState[todoListId1] });
+  const action = fetchTasks.fulfilled(
+    { todoId: todoListId1, tasks: startState[todoListId1] },
+    "request_ID",
+    todoListId1
+  );
 
   const endState = tasksReducer({
     [todoListId1]: [],

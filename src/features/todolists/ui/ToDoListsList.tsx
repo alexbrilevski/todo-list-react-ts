@@ -53,19 +53,19 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
   }, []);
 
   const addTask = useCallback((todoId: string, title: string) => {
-    dispatch(addTaskTC(todoId, title));
+    dispatch(addTaskTC({ todoId, title }));
   }, []);
 
   const changeTaskTitle = useCallback((todoId: string, taskId: string, title: string) => {
-    dispatch(updateTaskTC(todoId, taskId, { title }));
+    dispatch(updateTaskTC({ todoId, taskId, model: { title } }));
   }, []);
 
   const changeTaskStatus = useCallback((todoId: string, taskId: string, status: TaskStatus) => {
-    dispatch(updateTaskTC(todoId, taskId, { status }));
+    dispatch(updateTaskTC({ todoId, taskId, model: { status } }));
   }, []);
 
   const removeTask = useCallback((todoId: string, taskId: string) => {
-    dispatch(deleteTaskTC(todoId, taskId));
+    dispatch(deleteTaskTC({ todoId, taskId }));
   }, []);
 
   if (!isLoggedIn) {
