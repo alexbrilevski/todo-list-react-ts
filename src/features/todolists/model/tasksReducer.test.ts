@@ -87,7 +87,7 @@ test('Task title changes correctly in specified Todo list', () => {
   const todoId = 'todoListId2';
   const taskId = '2';
   const newTaskTitle = 'Coffee';
-  const action = updateTaskAC(todoId, taskId, { title: newTaskTitle });
+  const action = updateTaskAC({ todoId, taskId, model: { title: newTaskTitle } });
 
   const endState = tasksReducer(startState, action);
 
@@ -99,7 +99,7 @@ test('Task status changes correctly in specified Todo list', () => {
   const todoId = todoListId2;
   const taskId = '2';
   const status = TaskStatuses.New;
-  const action = updateTaskAC(todoId, taskId, { status });
+  const action = updateTaskAC({ todoId, taskId, model: { status } });
 
   const endState = tasksReducer(startState, action);
 
@@ -109,7 +109,7 @@ test('Task status changes correctly in specified Todo list', () => {
 
 
 test('Task is correctly removed from specified Todo list', () => {
-  const action = removeTaskAC(todoListId2, '2');
+  const action = removeTaskAC({ todoId: todoListId2, taskId: '2' });
 
   const endState = tasksReducer(startState, action);
 
@@ -206,7 +206,7 @@ test('Empty tasks arrays are added to state correctly when todo lists are set', 
 });
 
 test('Tasks for specific todo list are set to app state correctly', () => {
-  const action = setTasksAC(todoListId1, startState[todoListId1]);
+  const action = setTasksAC({ todoId: todoListId1, tasks: startState[todoListId1] });
 
   const endState = tasksReducer({
     [todoListId1]: [],
@@ -221,7 +221,7 @@ test('Task entity status changes correctly', () => {
   const todoId = 'todoListId2';
   const taskId = '2';
   const newStatus: RequestStatus = 'loading';
-  const action = changeTaskEntityStatusAC(todoId, taskId, newStatus);
+  const action = changeTaskEntityStatusAC({ todoId, taskId, status: newStatus });
 
   const endState = tasksReducer(startState, action);
 
