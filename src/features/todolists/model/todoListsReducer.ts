@@ -1,10 +1,10 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
+import type { TodoListFilterValues, TodoListDomainType } from '@/features/todolists/types/todo';
 import { todoListsApi } from '@/features/todolists/api/todoListsApi';
 import { setAppStatusAC } from '@/app/appReducer';
 import type { RequestStatus } from '@/common/types/requestStatus';
 import { handleRequestError, handleResponseError } from '@/common/utils/errorUtils';
-import type { AppDispatch, AppThunk, RootState } from '@/app/store';
+import type { AppDispatch, RootState } from '@/app/store';
 import { fetchTasks } from './tasksReducer';
 
 type ChangeTodoListFilterAction = ReturnType<typeof changeTodoListFilterAC>;
