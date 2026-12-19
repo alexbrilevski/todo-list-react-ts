@@ -3,33 +3,16 @@ import { handleRequestError, handleResponseError } from "@/common/utils/errorUti
 import { setAppStatusAC } from "@/app/appReducer";
 import type { AppThunk } from "@/app/store";
 import { clearTodoListsDataAC } from "@/features/todolists/model/todoListsReducer";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-const AUTH_ACTION_TYPES = {
-  LOGIN: "login/SET-IS-LOGGED-IN",
-} as const;
-
-type AuthState = typeof initialState;
+type AuthState = {
+  isLoggedIn: boolean,
+};
 
 export type AuthActions = ReturnType<typeof setIsLoggedInAC>;
 
-const initialState = {
+const initialState: AuthState = {
   isLoggedIn: false,
-};
-
-export const authReducer = (
-  state: AuthState = initialState,
-  action: AuthActions,
-): AuthState => {
-  switch (action.type) {
-    case AUTH_ACTION_TYPES.LOGIN:
-      return { ...state, isLoggedIn: action.value };
-    default:
-      return state;
-  }
-};
-
-export const setIsLoggedInAC = (value: boolean) => {
-  return { type: AUTH_ACTION_TYPES.LOGIN, value };
 };
 
 export const loginTC = (data: LoginParams): AppThunk => {
@@ -70,3 +53,16 @@ export const logoutTC = (): AppThunk => {
       });
   };
 };
+
+const authSlice = createSlice({
+  name: 'auth',
+  initialState,
+  reducers: {
+    setIsLoggedInAC(state, action: PayloadAction<boolean>) {
+      state.isLoggedIn = action.payload;
+    },
+  },
+});
+
+export const authReducer = authSlice.reducer;
+export const { setIsLoggedInAC } = authSlice.actions;
