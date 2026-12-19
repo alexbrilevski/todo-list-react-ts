@@ -3,12 +3,7 @@ import type { RequestStatus } from "@/common/types/requestStatus";
 import { handleRequestError, handleResponseError } from "@/common/utils/errorUtils";
 import { setIsLoggedInAC } from "@/features/auth/model/authReducer";
 import type { AppThunk } from "./store";
-
-const APP_ACTION_TYPES = {
-  SET_INIT_STATUS: 'app/SET_INIT_STATUS',
-  SET_STATUS: 'app/SET_STATUS',
-  SET_ERROR: 'app/SET_ERROR',
-} as const;
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export type AppState = {
   isInitialized: boolean,
@@ -17,43 +12,14 @@ export type AppState = {
 };
 
 export type AppActions =
-  | ReturnType<typeof setInitializedAC>
+  | ReturnType<typeof setAppIsInitialized>
   | ReturnType<typeof setAppStatusAC>
   | ReturnType<typeof setAppErrorAC>;
 
-const initState = {
+const initState: AppState = {
   isInitialized: false,
   status: 'idle' as RequestStatus,
   error: null,
-};
-
-export const appReducer = (state: AppState = initState, action: AppActions): AppState => {
-  switch (action.type) {
-    case APP_ACTION_TYPES.SET_INIT_STATUS: {
-      return { ...state, isInitialized: action.isInitialized };
-    }
-    case APP_ACTION_TYPES.SET_STATUS: {
-      return { ...state, status: action.status };
-    }
-    case APP_ACTION_TYPES.SET_ERROR: {
-      return { ...state, error: action.error };
-    }
-    default: {
-      return state;
-    }
-  }
-};
-
-export const setInitializedAC = (isInitialized: boolean) => {
-  return { type: APP_ACTION_TYPES.SET_INIT_STATUS, isInitialized };
-};
-
-export const setAppStatusAC = (status: RequestStatus) => {
-  return { type: APP_ACTION_TYPES.SET_STATUS, status };
-};
-
-export const setAppErrorAC = (error: string | null) => {
-  return { type: APP_ACTION_TYPES.SET_ERROR, error };
 };
 
 export const initializeAppTC = (): AppThunk => {
@@ -65,10 +31,29 @@ export const initializeAppTC = (): AppThunk => {
         } else {
           handleResponseError(response.data, dispatch);
         }
-        dispatch(setInitializedAC(true));
+        dispatch(setAppIsInitialized({ isInitialized: true }));
       })
       .catch(error => {
         handleRequestError(error, dispatch);
       });
   };
 };
+
+const appSlice = createSlice({
+  name: 'app',
+  initialState: initState,
+  reducers: {
+    setAppIsInitialized(state, action: PayloadAction<{ isInitialized: boolean }>) {
+      state.isInitialized = action.payload.isInitialized;
+    },
+    setAppStatusAC(state, action: PayloadAction<{ status: RequestStatus }>) {
+      state.status = action.payload.status;
+    },
+    setAppErrorAC(state, action: PayloadAction<{ error: string | null }>) {
+      state.error = action.payload.error;
+    },
+  }
+});
+
+export const appReducer = appSlice.reducer;
+export const { setAppIsInitialized, setAppStatusAC, setAppErrorAC } = appSlice.actions;
