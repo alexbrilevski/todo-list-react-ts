@@ -3,7 +3,6 @@ import {
   type TaskType
 } from '@/features/todolists/types/task';
 import {
-  TODOLIST_ACTION_TYPES,
   type AddTodoListAction,
   type ClearTodoListsDataAction,
   type RemovedTodoListAction,
@@ -83,18 +82,18 @@ export const tasksReducer = (state: TasksStateType = initState, action: TaskActi
         ),
       };
     }
-    case TODOLIST_ACTION_TYPES.SET_TODOS: {
+    case 'todoLists/setTodoListsAC': {
       const updatedState = { ...state };
-      action.todos.forEach(todo => updatedState[todo.id] = []);
+      action.payload.forEach(todo => updatedState[todo.id] = []);
       return updatedState;
     }
-    case TODOLIST_ACTION_TYPES.ADD:
-      return { ...state, [action.newTodo.id]: [] };
-    case TODOLIST_ACTION_TYPES.REMOVE:
+    case 'todoLists/addTodoListAC':
+      return { ...state, [action.payload.id]: [] };
+    case 'todoLists/removeTodoListAC':
       const updatedState = { ...state };
-      delete updatedState[action.id];
+      delete updatedState[action.payload];
       return updatedState;
-    case TODOLIST_ACTION_TYPES.CLEAR_TODOS: {
+    case 'todoLists/clearTodoListsDataAC': {
       return {};
     }
     default:

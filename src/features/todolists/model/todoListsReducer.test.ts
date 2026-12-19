@@ -51,7 +51,7 @@ test('Todo list is correctly added', () => {
 
 test('Todo list title changes correctly', () => {
   const newTodolistTitle = "New Todolist";
-  const action = changeTodoListTitleAC(todoListId2, newTodolistTitle);
+  const action = changeTodoListTitleAC({ id: todoListId2, title: newTodolistTitle });
 
   const endState = todoListsReducer(startState, action);
 
@@ -61,7 +61,7 @@ test('Todo list title changes correctly', () => {
 
 test('Todo list filter changes correctly', () => {
   const newFilter: TodoListFilterValues = "completed";
-  const action = changeTodoListFilterAC(todoListId2, newFilter);
+  const action = changeTodoListFilterAC({ id: todoListId2, filter: newFilter });
 
   const endState = todoListsReducer(startState, action);
 
@@ -88,7 +88,7 @@ test('Todo lists are set correctly to app state', () => {
 
 test('Todo list entity status changes correctly', () => {
   const newStatus: RequestStatus = "loading";
-  const action = changeTodoListEntityStatusAC(todoListId2, newStatus);
+  const action = changeTodoListEntityStatusAC({ id: todoListId2, status: newStatus });
   const endState = todoListsReducer(startState, action);
 
   expect(endState[0].entityStatus).toBe("idle");

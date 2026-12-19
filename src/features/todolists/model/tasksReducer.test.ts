@@ -177,8 +177,8 @@ test('Todo list Ids added to Todo lists and Tasks state is equal', () => {
   const idFromTasks = keys[0];
   const idFromTodolists = endTodoListsState[0].id;
 
-  expect(idFromTasks).toBe(action.newTodo.id);
-  expect(idFromTodolists).toBe(action.newTodo.id);
+  expect(idFromTasks).toBe(action.payload.id);
+  expect(idFromTodolists).toBe(action.payload.id);
 });
 
 test('Property with specified Todo list Id should be deleted from state', () => {
