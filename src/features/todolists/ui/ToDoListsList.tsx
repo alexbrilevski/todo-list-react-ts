@@ -1,12 +1,11 @@
 import { useCallback, useEffect, type FC } from "react";
 import { Navigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
-import type { TodoListDomainType, TodoListFilterValues } from "@/features/todolists/types/todo";
+import type { TodoListFilterValues } from "@/features/todolists/types/todo";
 import {
   addTaskTC,
   deleteTaskTC,
   updateTaskTC,
-  type TasksStateType
 } from "@/features/todolists/model/tasksReducer";
 import type { TaskStatus } from "@/features/todolists/types/task";
 import {
@@ -25,9 +24,9 @@ type ToDoListsListProps = {
 };
 
 const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
-  const isLoggedIn = useAppSelector<boolean>(state => state.auth.isLoggedIn);
-  const todos = useAppSelector<Array<TodoListDomainType>>(state => state.todos);
-  const tasks = useAppSelector<TasksStateType>(state => state.tasks);
+  const isLoggedIn = useAppSelector(state => state.auth.isLoggedIn);
+  const todos = useAppSelector(state => state.todos);
+  const tasks = useAppSelector(state => state.tasks);
   const dispatch = useAppDispatch();
 
   useEffect(() => {

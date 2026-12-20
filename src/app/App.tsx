@@ -13,7 +13,7 @@ type AppProps = {
 };
 
 const App: FC<AppProps> = ({ isDemo = false }) => {
-  const isInitialized = useAppSelector<boolean>(state => state.app.isInitialized);
+  const isInitialized = useAppSelector(state => state.app.isInitialized);
   const dispatch = useAppDispatch();
 
   useEffect(() => {

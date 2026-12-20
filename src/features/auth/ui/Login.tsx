@@ -22,7 +22,7 @@ type FormValues = {
 type LoginError = Partial<FormValues>;
 
 const Login = () => {
-  const isLoggedIn = useAppSelector<boolean>(state => state.auth.isLoggedIn);
+  const isLoggedIn = useAppSelector(state => state.auth.isLoggedIn);
   const dispatch = useAppDispatch();
 
   const formik = useFormik({

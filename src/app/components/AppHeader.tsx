@@ -1,12 +1,11 @@
 import { useCallback, type FC } from 'react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
-import type { RequestStatus } from '@/common/types/requestStatus';
 import { AppBar, Button, LinearProgress, Toolbar } from '@mui/material';
 import { logoutTC } from '@/features/auth/model/authReducer';
 
 const AppHeader: FC = () => {
-  const status = useAppSelector<RequestStatus>(state => state.app.status);
-  const isLoggedIn = useAppSelector<boolean>(state => state.auth.isLoggedIn);
+  const status = useAppSelector(state => state.app.status);
+  const isLoggedIn = useAppSelector(state => state.auth.isLoggedIn);
   const dispatch = useAppDispatch();
 
   const onLogoutClick = useCallback(() => {
