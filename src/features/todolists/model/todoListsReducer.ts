@@ -47,7 +47,7 @@ const todoListsSlice = createSlice({
         if (index > -1) state[index].title = action.payload.title;
       })
       .addCase(removeTodoListTC.fulfilled, (state, action) => {
-        state = state.filter(todo => todo.id !== action.payload);
+        return state.filter(todo => todo.id !== action.payload);
       })
   },
 });
