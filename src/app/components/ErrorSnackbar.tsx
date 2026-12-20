@@ -16,7 +16,7 @@ const ErrorSnackbar = () => {
 
   const isOpen = error !== null;
 
-  const handleClose = (event?: SyntheticEvent | Event, reason?: string) => {
+  const handleClose = (_?: SyntheticEvent | Event | null, reason?: SnackbarCloseReason) => {
     if (reason === 'clickaway') {
       return;
     }
