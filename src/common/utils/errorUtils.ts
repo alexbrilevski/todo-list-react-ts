@@ -1,4 +1,4 @@
-import type { Dispatch } from 'redux';
+import type { Dispatch } from '@reduxjs/toolkit';
 import type { ResponseData } from '@/common/api/types';
 import { setAppErrorAC, setAppStatusAC, type AppActions } from '@/app/appReducer';
 

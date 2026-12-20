@@ -1,24 +1,25 @@
-import { combineReducers } from 'redux';
-import { configureStore } from '@reduxjs/toolkit';
-import { appReducer, type AppActions } from './appReducer';
-import { authReducer, type AuthActions } from '@/features/auth/model/authReducer';
-import { todoListsReducer, type TodoListActions } from '@/features/todolists/model/todoListsReducer';
-import { tasksReducer, type TaskActions } from '@/features/todolists/model/tasksReducer';
-import { type ThunkAction } from 'redux-thunk';
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { appReducer } from './appReducer';
+import { authReducer } from '@/features/auth/model/authReducer';
+import { todoListsReducer } from '@/features/todolists/model/todoListsReducer';
+import { tasksReducer } from '@/features/todolists/model/tasksReducer';
 
-export type RootReducer = typeof rootReducer;
-export type RootState = ReturnType<typeof store.getState>;
-export type RootAction = AppActions | AuthActions | TodoListActions | TaskActions;
-export type AppDispatch = typeof store.dispatch;
-export type AppThunk<ReturnType = void> = ThunkAction<ReturnType, RootState, unknown, RootAction>;
-
-const rootReducer = combineReducers({
+export const rootReducer = combineReducers({
   app: appReducer,
   auth: authReducer,
   todos: todoListsReducer,
   tasks: tasksReducer,
 });
 
-export const store = configureStore({
-  reducer: rootReducer,
-});
+export const setupStore = (preloadedState?: Partial<RootState>) => {
+  return configureStore({
+    reducer: rootReducer,
+    preloadedState,
+  });
+};
+
+export const store = setupStore();
+
+export type RootState = ReturnType<typeof rootReducer>;
+export type AppStore = ReturnType<typeof setupStore>;
+export type AppDispatch = AppStore['dispatch'];

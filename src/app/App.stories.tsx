@@ -1,26 +1,20 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { v1 } from "uuid";
-import { configureStore } from "@reduxjs/toolkit";
-import { combineReducers } from "redux";
 import { Provider } from "react-redux";
 import { HashRouter } from "react-router-dom";
-import { appReducer } from "./appReducer";
-import { authReducer } from "@/features/auth/model/authReducer";
-import { todoListsReducer } from "@/features/todolists/model/todoListsReducer";
-import { tasksReducer } from "@/features/todolists/model/tasksReducer";
-import type { RootReducer, RootState } from "./store";
+import { setupStore, type RootState } from "./store";
 import { TaskPriorities, TaskStatuses } from "@/features/todolists/types/task";
 
 import App from "./App";
 
 const mockPreloadedState: RootState = {
   app: {
-    isInitialized: false,
+    isInitialized: true,
     status: "idle",
     error: null,
   },
   auth: {
-    isLoggedIn: false,
+    isLoggedIn: true,
   },
   todos: [
     {
@@ -73,17 +67,7 @@ const mockPreloadedState: RootState = {
   },
 };
 
-const rootReducer: RootReducer = combineReducers({
-  app: appReducer,
-  auth: authReducer,
-  todos: todoListsReducer,
-  tasks: tasksReducer,
-});
-
-const mockStore = configureStore({
-  reducer: rootReducer,
-  preloadedState: mockPreloadedState,
-});
+const mockStore = setupStore(mockPreloadedState);
 
 const meta = {
   title: "TodoList/App",
