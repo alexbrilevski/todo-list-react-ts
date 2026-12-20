@@ -1,7 +1,6 @@
 import {
   tasksReducer,
   type TasksStateType,
-  changeTaskEntityStatusAC,
   fetchTasks,
   addTaskTC,
   updateTaskTC,
@@ -9,7 +8,6 @@ import {
 } from './tasksReducer';
 import type { TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
 import { addTodoListTC, fetchTodoLists, removeTodoListTC, todoListsReducer } from './todoListsReducer';
-import type { RequestStatus } from '@/common/types/requestStatus';
 import { TaskPriorities, TaskStatuses, type TaskType } from '@/features/todolists/types/task';
 import { v1 } from 'uuid';
 
@@ -224,14 +222,20 @@ test('Tasks for specific todo list are set to app state correctly', () => {
   expect(endState[todoListId2].length).toBe(0);
 });
 
-test('Task entity status changes correctly', () => {
-  const todoId = 'todoListId2';
-  const taskId = '2';
-  const newStatus: RequestStatus = 'loading';
-  const action = changeTaskEntityStatusAC({ todoId, taskId, status: newStatus });
-
+test('Task entity status is set to loading while the task is being deleted', () => {
+  const action = deleteTaskTC.pending("request_ID", { todoId: todoListId2, taskId: '2' });
   const endState = tasksReducer(startState, action);
 
-  expect(endState[todoListId1][1].entityStatus).toBe('idle');
-  expect(endState[todoId][1].entityStatus).toBe(newStatus);
+  expect(endState[todoListId1][1].entityStatus).toBe("idle");
+  expect(endState[todoListId2][1].entityStatus).toBe("loading");
+});
+
+test('Task entity status is reset when deleting the task fails', () => {
+  const params = { todoId: todoListId2, taskId: '2' };
+  const loadingState = tasksReducer(startState, deleteTaskTC.pending("request_ID", params));
+  const action = deleteTaskTC.rejected(null, "request_ID", params, { message: "Some error" });
+  const endState = tasksReducer(loadingState, action);
+
+  expect(endState[todoListId2][1].entityStatus).toBe("idle");
+  expect(endState[todoListId2].length).toBe(3);
 });

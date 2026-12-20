@@ -1,4 +1,4 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 import { createAppAsyncThunk } from '@/app/createAppAsyncThunk';
 import {
   type DomainTask,
@@ -10,7 +10,6 @@ import {
   removeTodoListTC,
 } from './todoListsReducer';
 import { todoListsApi, type UpdateTaskRequestData } from '@/features/todolists/api/todoListsApi';
-import type { RequestStatus } from '@/common/types/requestStatus';
 import { requestError, responseError } from '@/common/utils/thunkErrors';
 
 export type TasksStateType = {
@@ -24,13 +23,7 @@ const initState: TasksStateType = {};
 const tasksSlice = createSlice({
   name: 'tasks',
   initialState: initState,
-  reducers: {
-    changeTaskEntityStatusAC(state, action: PayloadAction<{ todoId: string, taskId: string, status: RequestStatus }>) {
-      const tasks = state[action.payload.todoId];
-      const taskIndex = tasks.findIndex(task => task.id === action.payload.taskId);
-      if (taskIndex > -1) tasks[taskIndex].entityStatus = action.payload.status;
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder.addCase(fetchTasks.fulfilled, (state, action) => {
       state[action.payload.todoId] = action.payload.tasks.map(task => ({ ...task, entityStatus: 'idle' }));
@@ -43,10 +36,18 @@ const tasksSlice = createSlice({
       const taskIndex = tasks.findIndex(task => task.id === action.payload.taskId);
       if (taskIndex > -1) tasks[taskIndex] = { ...tasks[taskIndex], ...action.payload.model };
     });
+    builder.addCase(deleteTaskTC.pending, (state, action) => {
+      const task = state[action.meta.arg.todoId]?.find(task => task.id === action.meta.arg.taskId);
+      if (task) task.entityStatus = 'loading';
+    });
     builder.addCase(deleteTaskTC.fulfilled, (state, action) => {
       const tasks = state[action.payload.todoId];
       const taskIndex = tasks.findIndex(task => task.id === action.payload.taskId);
       if (taskIndex > -1) tasks.splice(taskIndex, 1);
+    });
+    builder.addCase(deleteTaskTC.rejected, (state, action) => {
+      const task = state[action.meta.arg.todoId]?.find(task => task.id === action.meta.arg.taskId);
+      if (task) task.entityStatus = 'idle';
     });
     builder.addCase(fetchTodoLists.fulfilled, (state, action) => {
       action.payload.forEach(todo => state[todo.id] = []);
@@ -64,9 +65,6 @@ const tasksSlice = createSlice({
 });
 
 export const tasksReducer = tasksSlice.reducer;
-export const {
-  changeTaskEntityStatusAC,
-} = tasksSlice.actions;
 
 export const fetchTasks = createAppAsyncThunk(
   'tasks/fetchTasks',
@@ -123,9 +121,7 @@ export const updateTaskTC = createAppAsyncThunk(
 
 export const deleteTaskTC = createAppAsyncThunk(
   'tasks/deleteTask',
-  async (params: { todoId: string, taskId: string }, { dispatch, rejectWithValue }) => {
-    dispatch(changeTaskEntityStatusAC({ ...params, status: 'loading' }));
-
+  async (params: { todoId: string, taskId: string }, { rejectWithValue }) => {
     try {
       const response = await todoListsApi.deleteTask(params.todoId, params.taskId);
       if (response.data.resultCode === 0) {

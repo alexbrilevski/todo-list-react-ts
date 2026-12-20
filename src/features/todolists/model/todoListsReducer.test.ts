@@ -1,6 +1,5 @@
 import {
   addTodoListTC,
-  changeTodoListEntityStatusAC,
   changeTodoListFilterAC,
   changeTodoListTitleTC,
   fetchTodoLists,
@@ -8,7 +7,6 @@ import {
   todoListsReducer
 } from './todoListsReducer';
 import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
-import type { RequestStatus } from '@/common/types/requestStatus';
 import { v1 } from 'uuid';
 
 let todoListId1: string;
@@ -88,11 +86,19 @@ test('Todo lists are set correctly to app state', () => {
   expect(endState.length).toBe(2);
 });
 
-test('Todo list entity status changes correctly', () => {
-  const newStatus: RequestStatus = "loading";
-  const action = changeTodoListEntityStatusAC({ id: todoListId2, status: newStatus });
+test('Todo list entity status is set to loading while the todo list is being deleted', () => {
+  const action = removeTodoListTC.pending("request_ID", todoListId2);
   const endState = todoListsReducer(startState, action);
 
   expect(endState[0].entityStatus).toBe("idle");
-  expect(endState[1].entityStatus).toBe(newStatus);
+  expect(endState[1].entityStatus).toBe("loading");
+});
+
+test('Todo list entity status is reset when deleting the todo list fails', () => {
+  const loadingState = todoListsReducer(startState, removeTodoListTC.pending("request_ID", todoListId2));
+  const action = removeTodoListTC.rejected(null, "request_ID", todoListId2, { message: "Some error" });
+  const endState = todoListsReducer(loadingState, action);
+
+  expect(endState[1].entityStatus).toBe("idle");
+  expect(endState.length).toBe(2);
 });
