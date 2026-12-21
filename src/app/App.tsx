@@ -6,14 +6,14 @@ import { CircularProgress, Container } from '@mui/material';
 import ToDoListsList from '@/features/todolists/ui/ToDoListsList';
 import Login from '@/features/auth/ui/Login';
 import { useAppDispatch, useAppSelector } from './hooks';
-import { initializeAppTC } from './appSlice';
+import { initializeAppTC, selectIsInitialized } from './appSlice';
 
 type AppProps = {
   isDemo?: boolean,
 };
 
 const App: FC<AppProps> = ({ isDemo = false }) => {
-  const isInitialized = useAppSelector(state => state.app.isInitialized);
+  const isInitialized = useAppSelector(selectIsInitialized);
   const dispatch = useAppDispatch();
 
   useEffect(() => {

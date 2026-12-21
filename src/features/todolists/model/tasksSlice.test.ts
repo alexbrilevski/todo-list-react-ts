@@ -4,12 +4,14 @@ import {
   fetchTasks,
   addTaskTC,
   updateTaskTC,
-  deleteTaskTC
+  deleteTaskTC,
+  selectTasks
 } from './tasksSlice';
 import type { TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
 import { addTodoListTC, fetchTodoLists, removeTodoListTC, todoListsReducer } from './todoListsSlice';
 import { TaskPriorities, TaskStatuses, type TaskType } from '@/features/todolists/types/task';
 import { clearDataAC } from '@/common/actions/clearData';
+import { setupStore } from '@/app/store';
 import { v1 } from 'uuid';
 
 const todoListId1: string = 'todoListId1';
@@ -245,4 +247,10 @@ test('All tasks are removed when user data is cleared', () => {
   const endState = tasksReducer(startState, clearDataAC());
 
   expect(endState).toEqual({});
+});
+
+test('Tasks are selected from the root state', () => {
+  const store = setupStore({ tasks: startState });
+
+  expect(selectTasks(store.getState())).toEqual(startState);
 });

@@ -9,6 +9,11 @@ const initState: Array<TodoListDomainType> = [];
 
 const todoListsSlice = createSlice({
   name: 'todoLists',
+  // The slice is stored under `todos` in the root state: its selectors read it from there
+  reducerPath: 'todos',
+  selectors: {
+    selectTodoLists: state => state,
+  },
   initialState: initState,
   reducers: {
     changeTodoListFilterAC(state, action: PayloadAction<{ id: string, filter: TodoListFilterValues }>) {
@@ -46,6 +51,7 @@ const todoListsSlice = createSlice({
 });
 
 export const todoListsReducer = todoListsSlice.reducer;
+export const { selectTodoLists } = todoListsSlice.selectors;
 export const {
   changeTodoListFilterAC,
 } = todoListsSlice.actions;

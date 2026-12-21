@@ -15,6 +15,9 @@ const initialState: AuthState = {
 const authSlice = createSlice({
   name: 'auth',
   initialState,
+  selectors: {
+    selectIsLoggedIn: state => state.isLoggedIn,
+  },
   reducers: {
     setIsLoggedInAC(state, action: PayloadAction<boolean>) {
       state.isLoggedIn = action.payload;
@@ -32,6 +35,7 @@ const authSlice = createSlice({
 });
 
 export const authReducer = authSlice.reducer;
+export const { selectIsLoggedIn } = authSlice.selectors;
 export const { setIsLoggedInAC } = authSlice.actions;
 
 export const loginTC = createAppAsyncThunk(

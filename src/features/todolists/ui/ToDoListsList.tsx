@@ -6,6 +6,7 @@ import {
   addTaskTC,
   deleteTaskTC,
   fetchTasks,
+  selectTasks,
   updateTaskTC,
 } from "@/features/todolists/model/tasksSlice";
 import type { TaskStatus } from "@/features/todolists/types/task";
@@ -14,8 +15,10 @@ import {
   changeTodoListFilterAC,
   changeTodoListTitleTC,
   fetchTodoLists,
-  removeTodoListTC
+  removeTodoListTC,
+  selectTodoLists,
 } from "@/features/todolists/model/todoListsSlice";
+import { selectIsLoggedIn } from "@/features/auth/model/authSlice";
 import { Grid, Paper } from "@mui/material";
 import ToDoList from "./ToDoList";
 import AddItemForm from "@/common/components/AddItemForm/AddItemForm";
@@ -25,9 +28,9 @@ type ToDoListsListProps = {
 };
 
 const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
-  const isLoggedIn = useAppSelector(state => state.auth.isLoggedIn);
-  const todos = useAppSelector(state => state.todos);
-  const tasks = useAppSelector(state => state.tasks);
+  const isLoggedIn = useAppSelector(selectIsLoggedIn);
+  const todos = useAppSelector(selectTodoLists);
+  const tasks = useAppSelector(selectTasks);
   const dispatch = useAppDispatch();
 
   useEffect(() => {

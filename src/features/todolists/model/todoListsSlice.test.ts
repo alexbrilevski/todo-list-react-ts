@@ -4,10 +4,12 @@ import {
   changeTodoListTitleTC,
   fetchTodoLists,
   removeTodoListTC,
+  selectTodoLists,
   todoListsReducer
 } from './todoListsSlice';
 import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
 import { clearDataAC } from '@/common/actions/clearData';
+import { setupStore } from '@/app/store';
 import { v1 } from 'uuid';
 
 let todoListId1: string;
@@ -108,4 +110,11 @@ test('All todo lists are removed when user data is cleared', () => {
   const endState = todoListsReducer(startState, clearDataAC());
 
   expect(endState).toEqual([]);
+});
+
+test('Todo lists are selected from the root state', () => {
+  // The slice is stored under `todos`, so this also checks its reducerPath
+  const store = setupStore({ todos: startState });
+
+  expect(selectTodoLists(store.getState())).toEqual(startState);
 });

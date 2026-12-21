@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import { useFormik, type FormikHelpers } from "formik";
 import { useAppSelector, useAppDispatch } from "@/app/hooks";
-import { loginTC } from "@/features/auth/model/authSlice";
+import { loginTC, selectIsLoggedIn } from "@/features/auth/model/authSlice";
 
 type FormValues = {
   email: string,
@@ -22,7 +22,7 @@ type FormValues = {
 type LoginError = Partial<FormValues>;
 
 const Login = () => {
-  const isLoggedIn = useAppSelector(state => state.auth.isLoggedIn);
+  const isLoggedIn = useAppSelector(selectIsLoggedIn);
   const dispatch = useAppDispatch();
 
   const formik = useFormik({

@@ -1,7 +1,16 @@
 import type { TodoListType } from "@/features/todolists/types/todo";
 import { addTodoListTC } from "@/features/todolists/model/todoListsSlice";
 import { deleteTaskTC } from "@/features/todolists/model/tasksSlice";
-import { appReducer, initializeAppTC, setAppErrorAC, type AppState } from "./appSlice";
+import {
+  appReducer,
+  initializeAppTC,
+  selectAppError,
+  selectAppStatus,
+  selectIsInitialized,
+  setAppErrorAC,
+  type AppState,
+} from "./appSlice";
+import { setupStore } from "./store";
 
 let startState: AppState;
 
@@ -91,4 +100,15 @@ describe("Request status and errors of async thunks", () => {
     expect(endState.status).toBe("failed");
     expect(endState.error).toBe("Task not found");
   });
+});
+
+// Slice selectors take the root state and read their slice from it,
+// so the tests use a real store to check that they find the right part of the state.
+test("App selectors read the app state from the root state", () => {
+  const store = setupStore({ app: { isInitialized: true, status: "loading", error: "Some error" } });
+  const state = store.getState();
+
+  expect(selectIsInitialized(state)).toBe(true);
+  expect(selectAppStatus(state)).toBe("loading");
+  expect(selectAppError(state)).toBe("Some error");
 });

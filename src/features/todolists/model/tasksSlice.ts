@@ -23,6 +23,9 @@ const initState: TasksStateType = {};
 const tasksSlice = createSlice({
   name: 'tasks',
   initialState: initState,
+  selectors: {
+    selectTasks: state => state,
+  },
   reducers: {},
   extraReducers: (builder) => {
     builder.addCase(fetchTasks.fulfilled, (state, action) => {
@@ -65,6 +68,7 @@ const tasksSlice = createSlice({
 });
 
 export const tasksReducer = tasksSlice.reducer;
+export const { selectTasks } = tasksSlice.selectors;
 
 export const fetchTasks = createAppAsyncThunk(
   'tasks/fetchTasks',

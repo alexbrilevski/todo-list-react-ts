@@ -2,7 +2,7 @@ import { forwardRef, type SyntheticEvent } from 'react';
 import Snackbar, { type SnackbarCloseReason } from '@mui/material/Snackbar';
 import MuiAlert, { type AlertProps } from '@mui/material/Alert';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
-import { setAppErrorAC } from '@/app/appSlice';
+import { selectAppError, setAppErrorAC } from '@/app/appSlice';
 
 const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   props, ref,
@@ -11,7 +11,7 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
 });
 
 const ErrorSnackbar = () => {
-  const error = useAppSelector(state => state.app.error);
+  const error = useAppSelector(selectAppError);
   const dispatch = useAppDispatch();
 
   const isOpen = error !== null;

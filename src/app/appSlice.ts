@@ -20,6 +20,11 @@ const initState: AppState = {
 const appSlice = createSlice({
   name: 'app',
   initialState: initState,
+  selectors: {
+    selectIsInitialized: state => state.isInitialized,
+    selectAppStatus: state => state.status,
+    selectAppError: state => state.error,
+  },
   reducers: {
     setAppErrorAC(state, action: PayloadAction<string | null>) {
       state.error = action.payload;
@@ -47,6 +52,11 @@ const appSlice = createSlice({
 });
 
 export const appReducer = appSlice.reducer;
+export const {
+  selectIsInitialized,
+  selectAppStatus,
+  selectAppError,
+} = appSlice.selectors;
 export const { setAppErrorAC } = appSlice.actions;
 
 export const initializeAppTC = createAppAsyncThunk(
