@@ -6,7 +6,7 @@ import { CircularProgress, Container } from '@mui/material';
 import ToDoListsList from '@/features/todolists/ui/ToDoListsList';
 import Login from '@/features/auth/ui/Login';
 import { useAppDispatch, useAppSelector } from './hooks';
-import { initializeAppTC } from './appReducer';
+import { initializeAppTC } from './appSlice';
 
 type AppProps = {
   isDemo?: boolean,

@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import { useFormik, type FormikHelpers } from "formik";
 import { useAppSelector, useAppDispatch } from "@/app/hooks";
-import { loginTC } from "@/features/auth/model/authReducer";
+import { loginTC } from "@/features/auth/model/authSlice";
 
 type FormValues = {
   email: string,

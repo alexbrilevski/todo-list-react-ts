@@ -1,7 +1,7 @@
 import type { TodoListType } from "@/features/todolists/types/todo";
-import { addTodoListTC } from "@/features/todolists/model/todoListsReducer";
-import { deleteTaskTC } from "@/features/todolists/model/tasksReducer";
-import { appReducer, initializeAppTC, setAppErrorAC, type AppState } from "./appReducer";
+import { addTodoListTC } from "@/features/todolists/model/todoListsSlice";
+import { deleteTaskTC } from "@/features/todolists/model/tasksSlice";
+import { appReducer, initializeAppTC, setAppErrorAC, type AppState } from "./appSlice";
 
 let startState: AppState;
 

@@ -1,7 +1,7 @@
 import { useCallback, type FC } from 'react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { AppBar, Button, LinearProgress, Toolbar } from '@mui/material';
-import { logoutTC } from '@/features/auth/model/authReducer';
+import { logoutTC } from '@/features/auth/model/authSlice';
 
 const AppHeader: FC = () => {
   const status = useAppSelector(state => state.app.status);

@@ -1,8 +1,8 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { appReducer } from './appReducer';
-import { authReducer } from '@/features/auth/model/authReducer';
-import { todoListsReducer } from '@/features/todolists/model/todoListsReducer';
-import { tasksReducer } from '@/features/todolists/model/tasksReducer';
+import { appReducer } from './appSlice';
+import { authReducer } from '@/features/auth/model/authSlice';
+import { todoListsReducer } from '@/features/todolists/model/todoListsSlice';
+import { tasksReducer } from '@/features/todolists/model/tasksSlice';
 
 export const rootReducer = combineReducers({
   app: appReducer,

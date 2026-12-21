@@ -5,9 +5,9 @@ import {
   addTaskTC,
   updateTaskTC,
   deleteTaskTC
-} from './tasksReducer';
+} from './tasksSlice';
 import type { TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
-import { addTodoListTC, fetchTodoLists, removeTodoListTC, todoListsReducer } from './todoListsReducer';
+import { addTodoListTC, fetchTodoLists, removeTodoListTC, todoListsReducer } from './todoListsSlice';
 import { TaskPriorities, TaskStatuses, type TaskType } from '@/features/todolists/types/task';
 import { clearDataAC } from '@/common/actions/clearData';
 import { v1 } from 'uuid';

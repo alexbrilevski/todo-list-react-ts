@@ -5,7 +5,7 @@ import {
   fetchTodoLists,
   removeTodoListTC,
   todoListsReducer
-} from './todoListsReducer';
+} from './todoListsSlice';
 import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
 import { clearDataAC } from '@/common/actions/clearData';
 import { v1 } from 'uuid';

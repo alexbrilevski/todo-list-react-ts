@@ -7,7 +7,7 @@ import {
   deleteTaskTC,
   fetchTasks,
   updateTaskTC,
-} from "@/features/todolists/model/tasksReducer";
+} from "@/features/todolists/model/tasksSlice";
 import type { TaskStatus } from "@/features/todolists/types/task";
 import {
   addTodoListTC,
@@ -15,7 +15,7 @@ import {
   changeTodoListTitleTC,
   fetchTodoLists,
   removeTodoListTC
-} from "@/features/todolists/model/todoListsReducer";
+} from "@/features/todolists/model/todoListsSlice";
 import { Grid, Paper } from "@mui/material";
 import ToDoList from "./ToDoList";
 import AddItemForm from "@/common/components/AddItemForm/AddItemForm";

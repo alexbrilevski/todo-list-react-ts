@@ -7,7 +7,7 @@ import {
   addTodoListTC,
   fetchTodoLists,
   removeTodoListTC,
-} from './todoListsReducer';
+} from './todoListsSlice';
 import { todoListsApi, type UpdateTaskRequestData } from '@/features/todolists/api/todoListsApi';
 import { requestError, responseError } from '@/common/utils/thunkErrors';
 import { clearDataAC } from '@/common/actions/clearData';
