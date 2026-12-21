@@ -27,6 +27,15 @@ test("App is marked as initialized when initialization succeeds", () => {
   expect(endState.isInitialized).toBe(true);
 });
 
+test("App is marked as initialized when initialization fails", () => {
+  const endState = appReducer(
+    startState,
+    initializeAppTC.rejected(null, "requestId", undefined, { message: "Something went wrong" }),
+  );
+
+  expect(endState.isInitialized).toBe(true);
+});
+
 // The app slice handles the lifecycle actions of every async thunk with matchers.
 // Each thunk has action creators for those actions: thunk.pending(requestId, arg),
 // thunk.fulfilled(payload, requestId, arg) and thunk.rejected(error, requestId, arg, rejectValue).

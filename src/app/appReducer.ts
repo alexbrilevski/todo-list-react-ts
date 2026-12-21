@@ -30,6 +30,9 @@ const appSlice = createSlice({
       .addCase(initializeAppTC.fulfilled, state => {
         state.isInitialized = true;
       })
+      .addCase(initializeAppTC.rejected, state => {
+        state.isInitialized = true;
+      })
       .addMatcher(isPending, state => {
         state.status = 'loading';
       })
