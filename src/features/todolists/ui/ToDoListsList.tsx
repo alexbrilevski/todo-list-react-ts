@@ -5,6 +5,7 @@ import type { TodoListFilterValues } from "@/features/todolists/types/todo";
 import {
   addTaskTC,
   deleteTaskTC,
+  fetchTasks,
   updateTaskTC,
 } from "@/features/todolists/model/tasksReducer";
 import type { TaskStatus } from "@/features/todolists/types/task";
@@ -32,7 +33,15 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
   useEffect(() => {
     if (isDemo || !isLoggedIn) return;
 
-    dispatch(fetchTodoLists());
+    const loadTodoListsWithTasks = async () => {
+      const action = await dispatch(fetchTodoLists());
+
+      if (fetchTodoLists.fulfilled.match(action)) {
+        action.payload.forEach(todo => dispatch(fetchTasks(todo.id)));
+      }
+    };
+
+    loadTodoListsWithTasks();
   }, [isDemo, isLoggedIn]);
 
   const addTodoList = useCallback((title: string) => {

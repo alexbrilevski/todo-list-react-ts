@@ -3,7 +3,6 @@ import { createAppAsyncThunk } from '@/app/createAppAsyncThunk';
 import type { TodoListFilterValues, TodoListDomainType } from '@/features/todolists/types/todo';
 import { todoListsApi } from '@/features/todolists/api/todoListsApi';
 import { requestError, responseError } from '@/common/utils/thunkErrors';
-import { fetchTasks } from './tasksReducer';
 
 const initState: Array<TodoListDomainType> = [];
 
@@ -53,16 +52,11 @@ export const {
 
 export const fetchTodoLists = createAppAsyncThunk(
   'todoLists/fetchTodoLists',
-  async (_, { dispatch, rejectWithValue }) => {
+  async (_, { rejectWithValue }) => {
     try {
       const response = await todoListsApi.getTodolists();
-      const todoLists = response.data;
 
-      todoLists.forEach(todo => {
-        dispatch(fetchTasks(todo.id));
-      });
-
-      return todoLists;
+      return response.data;
     } catch (error) {
       return rejectWithValue(requestError(error));
     }
