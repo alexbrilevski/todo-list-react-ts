@@ -1,16 +1,17 @@
 import {
-  addTaskAC,
-  updateTaskAC,
-  removeTaskAC,
-  setTasksAC,
   tasksReducer,
   type TasksStateType,
-  changeTaskEntityStatusAC
-} from './tasksReducer';
+  fetchTasks,
+  addTaskTC,
+  updateTaskTC,
+  deleteTaskTC,
+  selectTasks
+} from './tasksSlice';
 import type { TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
-import { addTodoListAC, removeTodoListAC, setTodoListsAC, todoListsReducer } from './todoListsReducer';
-import type { RequestStatus } from '@/common/types/requestStatus';
+import { addTodoListTC, fetchTodoLists, removeTodoListTC, todoListsReducer } from './todoListsSlice';
 import { TaskPriorities, TaskStatuses, type TaskType } from '@/features/todolists/types/task';
+import { clearDataAC } from '@/common/actions/clearData';
+import { setupStore } from '@/app/store';
 import { v1 } from 'uuid';
 
 const todoListId1: string = 'todoListId1';
@@ -72,7 +73,7 @@ test('Task is correctly added to specified Todo list', () => {
     addedDate: '',
     order: 0,
   };
-  const action = addTaskAC(newTask);
+  const action = addTaskTC.fulfilled(newTask, "request_ID", { todoId, title: newTaskTitle });
 
   const endState = tasksReducer(startState, action);
 
@@ -87,7 +88,8 @@ test('Task title changes correctly in specified Todo list', () => {
   const todoId = 'todoListId2';
   const taskId = '2';
   const newTaskTitle = 'Coffee';
-  const action = updateTaskAC(todoId, taskId, { title: newTaskTitle });
+  const actionParams = { todoId, taskId, model: { title: newTaskTitle } };
+  const action = updateTaskTC.fulfilled(actionParams, "request_ID", actionParams);
 
   const endState = tasksReducer(startState, action);
 
@@ -99,7 +101,8 @@ test('Task status changes correctly in specified Todo list', () => {
   const todoId = todoListId2;
   const taskId = '2';
   const status = TaskStatuses.New;
-  const action = updateTaskAC(todoId, taskId, { status });
+  const actionParams = { todoId, taskId, model: { status } };
+  const action = updateTaskTC.fulfilled(actionParams, "request_ID", actionParams);
 
   const endState = tasksReducer(startState, action);
 
@@ -107,9 +110,9 @@ test('Task status changes correctly in specified Todo list', () => {
   expect(endState[todoId][1].status).toBe(status);
 });
 
-
 test('Task is correctly removed from specified Todo list', () => {
-  const action = removeTaskAC(todoListId2, '2');
+  const actionParams = { todoId: todoListId2, taskId: '2' };
+  const action = deleteTaskTC.fulfilled(actionParams, "request_ID", actionParams);
 
   const endState = tasksReducer(startState, action);
 
@@ -149,7 +152,7 @@ test('Task is correctly removed from specified Todo list', () => {
 test('Property with an empty array is added to state when a new Todo list is added', () => {
   const newTodo: TodoListType = { id: v1(), title: "New Todo list", addedDate: "", order: 0 };
 
-  const action = addTodoListAC(newTodo);
+  const action = addTodoListTC.fulfilled(newTodo, "request_ID", newTodo.title);
 
   const endState = tasksReducer(startState, action);
 
@@ -168,7 +171,7 @@ test('Todo list Ids added to Todo lists and Tasks state is equal', () => {
   const startTodoListsState: Array<TodoListDomainType> = [];
   const newTodo: TodoListType = { id: v1(), title: "New Todo list", addedDate: "", order: 0 };
 
-  const action = addTodoListAC(newTodo);
+  const action = addTodoListTC.fulfilled(newTodo, "request_ID", newTodo.title);
 
   const endTasksState = tasksReducer(startTasksState, action);
   const endTodoListsState = todoListsReducer(startTodoListsState, action);
@@ -177,12 +180,12 @@ test('Todo list Ids added to Todo lists and Tasks state is equal', () => {
   const idFromTasks = keys[0];
   const idFromTodolists = endTodoListsState[0].id;
 
-  expect(idFromTasks).toBe(action.newTodo.id);
-  expect(idFromTodolists).toBe(action.newTodo.id);
+  expect(idFromTasks).toBe(action.payload.id);
+  expect(idFromTodolists).toBe(action.payload.id);
 });
 
 test('Property with specified Todo list Id should be deleted from state', () => {
-  const action = removeTodoListAC(todoListId2);
+  const action = removeTodoListTC.fulfilled(todoListId2, "request_ID", todoListId2);;
 
   const endState = tasksReducer(startState, action);
   const keys = Object.keys(endState);;
@@ -192,10 +195,11 @@ test('Property with specified Todo list Id should be deleted from state', () => 
 });
 
 test('Empty tasks arrays are added to state correctly when todo lists are set', () => {
-  const action = setTodoListsAC([
+  const todos = [
     { id: todoListId1, title: "What to learn", addedDate: "", order: 0 },
     { id: todoListId2, title: "What to buy", addedDate: "", order: 0 },
-  ]);
+  ];
+  const action = fetchTodoLists.fulfilled(todos, "request_ID");
 
   const endState = tasksReducer({}, action);
   const keys = Object.keys(endState);
@@ -206,7 +210,11 @@ test('Empty tasks arrays are added to state correctly when todo lists are set', 
 });
 
 test('Tasks for specific todo list are set to app state correctly', () => {
-  const action = setTasksAC(todoListId1, startState[todoListId1]);
+  const action = fetchTasks.fulfilled(
+    { todoId: todoListId1, tasks: startState[todoListId1] },
+    "request_ID",
+    todoListId1
+  );
 
   const endState = tasksReducer({
     [todoListId1]: [],
@@ -217,14 +225,32 @@ test('Tasks for specific todo list are set to app state correctly', () => {
   expect(endState[todoListId2].length).toBe(0);
 });
 
-test('Task entity status changes correctly', () => {
-  const todoId = 'todoListId2';
-  const taskId = '2';
-  const newStatus: RequestStatus = 'loading';
-  const action = changeTaskEntityStatusAC(todoId, taskId, newStatus);
-
+test('Task entity status is set to loading while the task is being deleted', () => {
+  const action = deleteTaskTC.pending("request_ID", { todoId: todoListId2, taskId: '2' });
   const endState = tasksReducer(startState, action);
 
-  expect(endState[todoListId1][1].entityStatus).toBe('idle');
-  expect(endState[todoId][1].entityStatus).toBe(newStatus);
+  expect(endState[todoListId1][1].entityStatus).toBe("idle");
+  expect(endState[todoListId2][1].entityStatus).toBe("loading");
+});
+
+test('Task entity status is reset when deleting the task fails', () => {
+  const params = { todoId: todoListId2, taskId: '2' };
+  const loadingState = tasksReducer(startState, deleteTaskTC.pending("request_ID", params));
+  const action = deleteTaskTC.rejected(null, "request_ID", params, { message: "Some error" });
+  const endState = tasksReducer(loadingState, action);
+
+  expect(endState[todoListId2][1].entityStatus).toBe("idle");
+  expect(endState[todoListId2].length).toBe(3);
+});
+
+test('All tasks are removed when user data is cleared', () => {
+  const endState = tasksReducer(startState, clearDataAC());
+
+  expect(endState).toEqual({});
+});
+
+test('Tasks are selected from the root state', () => {
+  const store = setupStore({ tasks: startState });
+
+  expect(selectTasks(store.getState())).toEqual(startState);
 });
