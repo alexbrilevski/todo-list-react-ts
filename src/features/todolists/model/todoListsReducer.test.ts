@@ -7,6 +7,7 @@ import {
   todoListsReducer
 } from './todoListsReducer';
 import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
+import { clearDataAC } from '@/common/actions/clearData';
 import { v1 } from 'uuid';
 
 let todoListId1: string;
@@ -101,4 +102,10 @@ test('Todo list entity status is reset when deleting the todo list fails', () =>
 
   expect(endState[1].entityStatus).toBe("idle");
   expect(endState.length).toBe(2);
+});
+
+test('All todo lists are removed when user data is cleared', () => {
+  const endState = todoListsReducer(startState, clearDataAC());
+
+  expect(endState).toEqual([]);
 });

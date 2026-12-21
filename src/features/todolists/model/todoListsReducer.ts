@@ -3,6 +3,7 @@ import { createAppAsyncThunk } from '@/app/createAppAsyncThunk';
 import type { TodoListFilterValues, TodoListDomainType } from '@/features/todolists/types/todo';
 import { todoListsApi } from '@/features/todolists/api/todoListsApi';
 import { requestError, responseError } from '@/common/utils/thunkErrors';
+import { clearDataAC } from '@/common/actions/clearData';
 
 const initState: Array<TodoListDomainType> = [];
 
@@ -13,9 +14,6 @@ const todoListsSlice = createSlice({
     changeTodoListFilterAC(state, action: PayloadAction<{ id: string, filter: TodoListFilterValues }>) {
       const index = state.findIndex(tl => tl.id === action.payload.id);
       if (index > -1) state[index].filter = action.payload.filter;
-    },
-    clearTodoListsDataAC() {
-      return [];
     },
   },
   extraReducers: builder => {
@@ -40,6 +38,9 @@ const todoListsSlice = createSlice({
       .addCase(removeTodoListTC.rejected, (state, action) => {
         const todo = state.find(tl => tl.id === action.meta.arg);
         if (todo) todo.entityStatus = 'idle';
+      })
+      .addCase(clearDataAC, () => {
+        return [];
       });
   },
 });
@@ -47,7 +48,6 @@ const todoListsSlice = createSlice({
 export const todoListsReducer = todoListsSlice.reducer;
 export const {
   changeTodoListFilterAC,
-  clearTodoListsDataAC
 } = todoListsSlice.actions;
 
 export const fetchTodoLists = createAppAsyncThunk(

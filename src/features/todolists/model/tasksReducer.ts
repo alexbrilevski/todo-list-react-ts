@@ -5,12 +5,12 @@ import {
 } from '@/features/todolists/types/task';
 import {
   addTodoListTC,
-  clearTodoListsDataAC,
   fetchTodoLists,
   removeTodoListTC,
 } from './todoListsReducer';
 import { todoListsApi, type UpdateTaskRequestData } from '@/features/todolists/api/todoListsApi';
 import { requestError, responseError } from '@/common/utils/thunkErrors';
+import { clearDataAC } from '@/common/actions/clearData';
 
 export type TasksStateType = {
   [key: string]: Array<DomainTask>,
@@ -58,7 +58,7 @@ const tasksSlice = createSlice({
     builder.addCase(removeTodoListTC.fulfilled, (state, action) => {
       delete state[action.payload];
     });
-    builder.addCase(clearTodoListsDataAC, () => {
+    builder.addCase(clearDataAC, () => {
       return {};
     });
   },

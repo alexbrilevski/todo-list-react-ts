@@ -9,6 +9,7 @@ import {
 import type { TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
 import { addTodoListTC, fetchTodoLists, removeTodoListTC, todoListsReducer } from './todoListsReducer';
 import { TaskPriorities, TaskStatuses, type TaskType } from '@/features/todolists/types/task';
+import { clearDataAC } from '@/common/actions/clearData';
 import { v1 } from 'uuid';
 
 const todoListId1: string = 'todoListId1';
@@ -238,4 +239,10 @@ test('Task entity status is reset when deleting the task fails', () => {
 
   expect(endState[todoListId2][1].entityStatus).toBe("idle");
   expect(endState[todoListId2].length).toBe(3);
+});
+
+test('All tasks are removed when user data is cleared', () => {
+  const endState = tasksReducer(startState, clearDataAC());
+
+  expect(endState).toEqual({});
 });
