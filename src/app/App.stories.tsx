@@ -1,24 +1,20 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { v1 } from "uuid";
-import { applyMiddleware, combineReducers, createStore } from "redux";
 import { Provider } from "react-redux";
-import { thunk } from "redux-thunk";
-import { appReducer } from "./appReducer";
-import { todoListsReducer } from "@/features/todolists/model/todoListsReducer";
-import { tasksReducer } from "@/features/todolists/model/tasksReducer";
-import type { RootState } from "./store";
+import { HashRouter } from "react-router-dom";
+import { setupStore, type RootState } from "./store";
 import { TaskPriorities, TaskStatuses } from "@/features/todolists/types/task";
 
 import App from "./App";
 
 const mockPreloadedState: RootState = {
   app: {
-    isInitialized: false,
+    isInitialized: true,
     status: "idle",
     error: null,
   },
   auth: {
-    isLoggedIn: false,
+    isLoggedIn: true,
   },
   todos: [
     {
@@ -71,13 +67,7 @@ const mockPreloadedState: RootState = {
   },
 };
 
-const rootReducer = combineReducers({
-  app: appReducer,
-  todos: todoListsReducer,
-  tasks: tasksReducer,
-});
-
-const mockStore = createStore(rootReducer, mockPreloadedState as RootState, applyMiddleware(thunk));
+const mockStore = setupStore(mockPreloadedState);
 
 const meta = {
   title: "TodoList/App",
@@ -92,6 +82,13 @@ const meta = {
         <Provider store={mockStore}>
           <Story />
         </Provider>
+      );
+    },
+    (Story) => {
+      return (
+        <HashRouter>
+          <Story />
+        </HashRouter>
       );
     },
   ],
