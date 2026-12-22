@@ -1662,15 +1662,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/addon-onboarding@npm:^10.4.1":
-  version: 10.6.1
-  resolution: "@storybook/addon-onboarding@npm:10.6.1"
-  peerDependencies:
-    storybook: ^10.6.1
-  checksum: 10c0/0dcc5ab2c246eb207f20e9223f73557827f16fc3530597f27420c4e03f9c95e527d0aa744e0c9c9717f4cc9ef376ef7b3eacce74b093b7b513c253c6b6aaf66f
-  languageName: node
-  linkType: hard
-
 "@storybook/addon-vitest@npm:^10.4.1":
   version: 10.6.1
   resolution: "@storybook/addon-vitest@npm:10.6.1"
@@ -2034,15 +2025,6 @@ __metadata:
   version: 0.0.6
   resolution: "@types/use-sync-external-store@npm:0.0.6"
   checksum: 10c0/77c045a98f57488201f678b181cccd042279aff3da34540ad242f893acc52b358bd0a8207a321b8ac09adbcef36e3236944390e2df4fcedb556ce7bb2a88f2a8
-  languageName: node
-  linkType: hard
-
-"@types/uuid@npm:^11.0.0":
-  version: 11.0.0
-  resolution: "@types/uuid@npm:11.0.0"
-  dependencies:
-    uuid: "npm:*"
-  checksum: 10c0/6ebf1448d8fdc78d348a8a84389b74083f2f58bed75a5a6cf3be8419d33dcf757735c8b2de746b066ff8ef07f4384d02549774dc84195ffa46b24745471e9d8e
   languageName: node
   linkType: hard
 
@@ -5326,7 +5308,6 @@ __metadata:
     "@reduxjs/toolkit": "npm:^2.16.0"
     "@storybook/addon-a11y": "npm:^10.4.1"
     "@storybook/addon-docs": "npm:^10.4.1"
-    "@storybook/addon-onboarding": "npm:^10.4.1"
     "@storybook/addon-vitest": "npm:^10.4.1"
     "@storybook/react-vite": "npm:^10.4.1"
     "@testing-library/dom": "npm:^10.4.1"
@@ -5335,7 +5316,6 @@ __metadata:
     "@types/node": "npm:^24.12.2"
     "@types/react": "npm:^19.2.14"
     "@types/react-dom": "npm:^19.2.3"
-    "@types/uuid": "npm:^11.0.0"
     "@vitejs/plugin-react": "npm:^6.0.1"
     "@vitest/browser-playwright": "npm:4.1.6"
     "@vitest/coverage-v8": "npm:4.1.6"
@@ -5536,7 +5516,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"uuid@npm:*, uuid@npm:^14.0.0":
+"uuid@npm:^14.0.0":
   version: 14.0.3
   resolution: "uuid@npm:14.0.3"
   bin:

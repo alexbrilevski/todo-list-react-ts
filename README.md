@@ -87,7 +87,6 @@ src/
       model/           reducers, thunks and reducer tests
       types/           todolist and task types
       ui/              todolists page, ToDoList and Task components (+ tests)
-  stories/             Storybook stories
   tests/               test setup
 ```
 
