@@ -1,5 +1,4 @@
 import { useCallback, useEffect, type FC } from "react";
-import { Navigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import type { TodoListFilterValues } from "@/features/todolists/types/todo";
 import {
@@ -18,7 +17,6 @@ import {
   removeTodoListTC,
   selectTodoLists,
 } from "@/features/todolists/model/todoListsSlice";
-import { selectIsLoggedIn } from "@/features/auth/model/authSlice";
 import { Grid, Paper } from "@mui/material";
 import ToDoList from "./ToDoList";
 import AddItemForm from "@/common/components/AddItemForm/AddItemForm";
@@ -28,13 +26,12 @@ type ToDoListsListProps = {
 };
 
 const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
-  const isLoggedIn = useAppSelector(selectIsLoggedIn);
   const todos = useAppSelector(selectTodoLists);
   const tasks = useAppSelector(selectTasks);
   const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (isDemo || !isLoggedIn) return;
+    if (isDemo) return;
 
     const loadTodoListsWithTasks = async () => {
       const action = await dispatch(fetchTodoLists());
@@ -45,7 +42,7 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
     };
 
     loadTodoListsWithTasks();
-  }, [dispatch, isDemo, isLoggedIn]);
+  }, [dispatch, isDemo]);
 
   const addTodoList = useCallback((title: string) => {
     dispatch(addTodoListTC(title));
@@ -78,10 +75,6 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
   const removeTask = useCallback((todoId: string, taskId: string) => {
     dispatch(deleteTaskTC({ todoId, taskId }));
   }, [dispatch]);
-
-  if (!isLoggedIn) {
-    return <Navigate to="/login" />;
-  }
 
   return (
     <>
