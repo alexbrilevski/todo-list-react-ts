@@ -3,7 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import ErrorSnackbar from './components/ErrorSnackbar';
 import AppHeader from './components/AppHeader';
 import { CircularProgress, Container } from '@mui/material';
-import ToDoListsList from '@/features/todolists/ui/ToDoListsList';
+import TodoListsList from '@/features/todoLists/ui/TodoListsList';
 import Login from '@/features/auth/ui/Login';
 import { useAppDispatch, useAppSelector } from './hooks';
 import { initializeAppTC, selectIsInitialized } from './appSlice';
@@ -39,7 +39,7 @@ const App: FC<AppProps> = ({ isDemo = false }) => {
       <Container fixed>
         <Routes>
           <Route element={<ProtectedRoute isAllowed={isLoggedIn} redirectPath={PATH.Login} />}>
-            <Route path={PATH.Main} element={<ToDoListsList isDemo={isDemo} />} />
+            <Route path={PATH.Main} element={<TodoListsList isDemo={isDemo} />} />
           </Route>
           <Route element={<ProtectedRoute isAllowed={!isLoggedIn} redirectPath={PATH.Main} />}>
             <Route path={PATH.Login} element={<Login />} />

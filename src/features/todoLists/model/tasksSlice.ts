@@ -1,20 +1,20 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { createAppAsyncThunk } from '@/app/createAppAsyncThunk';
 import {
-  type DomainTask,
-} from '@/features/todolists/types/task';
+  type TaskDomainType,
+} from '@/features/todoLists/types/task';
 import {
   addTodoListTC,
-  fetchTodoLists,
-  removeTodoListTC,
+  fetchTodoListsTC,
+  deleteTodoListTC,
 } from './todoListsSlice';
-import { todoListsApi, type UpdateTaskRequestData } from '@/features/todolists/api/todoListsApi';
+import { todoListsApi, type UpdateTaskRequestData } from '@/features/todoLists/api/todoListsApi';
 import { requestError, responseError } from '@/common/utils/thunkErrors';
 import { ResultCode } from '@/common/api/resultCode';
 import { clearDataAC } from '@/common/actions/clearData';
 
 export type TasksStateType = {
-  [key: string]: Array<DomainTask>,
+  [key: string]: Array<TaskDomainType>,
 };
 
 type UpdateTaskModel = Partial<UpdateTaskRequestData>;
@@ -29,37 +29,37 @@ const tasksSlice = createSlice({
   },
   reducers: {},
   extraReducers: (builder) => {
-    builder.addCase(fetchTasks.fulfilled, (state, action) => {
-      state[action.payload.todoId] = action.payload.tasks.map(task => ({ ...task, entityStatus: 'idle' }));
+    builder.addCase(fetchTasksTC.fulfilled, (state, action) => {
+      state[action.payload.todoListId] = action.payload.tasks.map(task => ({ ...task, entityStatus: 'idle' }));
     });
     builder.addCase(addTaskTC.fulfilled, (state, action) => {
       state[action.payload.todoListId].unshift({ ...action.payload, entityStatus: 'idle' });
     });
     builder.addCase(updateTaskTC.fulfilled, (state, action) => {
-      const tasks = state[action.payload.todoId];
+      const tasks = state[action.payload.todoListId];
       const taskIndex = tasks.findIndex(task => task.id === action.payload.taskId);
       if (taskIndex > -1) tasks[taskIndex] = { ...tasks[taskIndex], ...action.payload.model };
     });
     builder.addCase(deleteTaskTC.pending, (state, action) => {
-      const task = state[action.meta.arg.todoId]?.find(task => task.id === action.meta.arg.taskId);
+      const task = state[action.meta.arg.todoListId]?.find(task => task.id === action.meta.arg.taskId);
       if (task) task.entityStatus = 'loading';
     });
     builder.addCase(deleteTaskTC.fulfilled, (state, action) => {
-      const tasks = state[action.payload.todoId];
+      const tasks = state[action.payload.todoListId];
       const taskIndex = tasks.findIndex(task => task.id === action.payload.taskId);
       if (taskIndex > -1) tasks.splice(taskIndex, 1);
     });
     builder.addCase(deleteTaskTC.rejected, (state, action) => {
-      const task = state[action.meta.arg.todoId]?.find(task => task.id === action.meta.arg.taskId);
+      const task = state[action.meta.arg.todoListId]?.find(task => task.id === action.meta.arg.taskId);
       if (task) task.entityStatus = 'idle';
     });
-    builder.addCase(fetchTodoLists.fulfilled, (state, action) => {
-      action.payload.forEach(todo => state[todo.id] = []);
+    builder.addCase(fetchTodoListsTC.fulfilled, (state, action) => {
+      action.payload.forEach(todoList => state[todoList.id] = []);
     });
     builder.addCase(addTodoListTC.fulfilled, (state, action) => {
       state[action.payload.id] = [];
     });
-    builder.addCase(removeTodoListTC.fulfilled, (state, action) => {
+    builder.addCase(deleteTodoListTC.fulfilled, (state, action) => {
       delete state[action.payload];
     });
     builder.addCase(clearDataAC, () => {
@@ -71,13 +71,13 @@ const tasksSlice = createSlice({
 export const tasksReducer = tasksSlice.reducer;
 export const { selectTasks } = tasksSlice.selectors;
 
-export const fetchTasks = createAppAsyncThunk(
+export const fetchTasksTC = createAppAsyncThunk(
   'tasks/fetchTasks',
   async (params: string, { rejectWithValue }) => {
     try {
       const response = await todoListsApi.getTasks(params);
 
-      return { todoId: params, tasks: response.data.items };
+      return { todoListId: params, tasks: response.data.items };
     } catch (error) {
       return rejectWithValue(requestError(error));
     }
@@ -86,9 +86,9 @@ export const fetchTasks = createAppAsyncThunk(
 
 export const addTaskTC = createAppAsyncThunk(
   'tasks/addTask',
-  async (params: { todoId: string, title: string }, { rejectWithValue }) => {
+  async (params: { todoListId: string, title: string }, { rejectWithValue }) => {
     try {
-      const response = await todoListsApi.createTask(params.todoId, params.title);
+      const response = await todoListsApi.createTask(params.todoListId, params.title);
       if (response.data.resultCode === ResultCode.Success) {
         return response.data.data.item;
       } else {
@@ -102,8 +102,8 @@ export const addTaskTC = createAppAsyncThunk(
 
 export const updateTaskTC = createAppAsyncThunk(
   'tasks/updateTask',
-  async (params: { todoId: string, taskId: string, model: UpdateTaskModel }, { getState, rejectWithValue }) => {
-    const taskToUpdate = getState().tasks[params.todoId].find(task => task.id === params.taskId);
+  async (params: { todoListId: string, taskId: string, model: UpdateTaskModel }, { getState, rejectWithValue }) => {
+    const taskToUpdate = getState().tasks[params.todoListId].find(task => task.id === params.taskId);
 
     if (!taskToUpdate) {
       return rejectWithValue({ message: 'Task not found in state' });
@@ -112,7 +112,7 @@ export const updateTaskTC = createAppAsyncThunk(
     const updateRequestTaskModel = { ...taskToUpdate, ...params.model };
 
     try {
-      const response = await todoListsApi.updateTask(params.todoId, params.taskId, updateRequestTaskModel);
+      const response = await todoListsApi.updateTask(params.todoListId, params.taskId, updateRequestTaskModel);
       if (response.data.resultCode === ResultCode.Success) {
         return params;
       } else {
@@ -126,9 +126,9 @@ export const updateTaskTC = createAppAsyncThunk(
 
 export const deleteTaskTC = createAppAsyncThunk(
   'tasks/deleteTask',
-  async (params: { todoId: string, taskId: string }, { rejectWithValue }) => {
+  async (params: { todoListId: string, taskId: string }, { rejectWithValue }) => {
     try {
-      const response = await todoListsApi.deleteTask(params.todoId, params.taskId);
+      const response = await todoListsApi.deleteTask(params.todoListId, params.taskId);
       if (response.data.resultCode === ResultCode.Success) {
         return params;
       } else {

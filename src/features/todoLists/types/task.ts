@@ -32,6 +32,6 @@ export type TaskType = {
   order: number,
 };
 
-export type DomainTask = TaskType & {
+export type TaskDomainType = TaskType & {
   entityStatus: RequestStatus,
 };

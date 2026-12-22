@@ -1,6 +1,6 @@
-import type { TodoListType } from "@/features/todolists/types/todo";
-import { addTodoListTC } from "@/features/todolists/model/todoListsSlice";
-import { deleteTaskTC } from "@/features/todolists/model/tasksSlice";
+import type { TodoListType } from "@/features/todoLists/types/todoList";
+import { addTodoListTC } from "@/features/todoLists/model/todoListsSlice";
+import { deleteTaskTC } from "@/features/todoLists/model/tasksSlice";
 import {
   appReducer,
   initializeAppTC,
@@ -91,7 +91,7 @@ describe("Request status and errors of async thunks", () => {
   });
 
   test("Matchers handle thunks of any feature", () => {
-    const params = { todoId: "todoId", taskId: "taskId" };
+    const params = { todoListId: "todoListId", taskId: "taskId" };
     const endState = appReducer(
       startState,
       deleteTaskTC.rejected(null, requestId, params, { message: "Task not found" }),

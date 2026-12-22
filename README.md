@@ -91,11 +91,11 @@ src/
       api/             auth API requests
       model/           auth slice, thunks and tests
       ui/              Login page
-    todolists/
-      api/             todolists and tasks API requests
+    todoLists/
+      api/             todo lists and tasks API requests
       model/           todo lists and tasks slices, thunks and tests
-      types/           todolist and task types
-      ui/              todolists page, ToDoList and Task components (+ tests)
+      types/           todo list and task types
+      ui/              todo lists page, TodoList and Task components (+ tests)
   tests/               test setup
 ```
 

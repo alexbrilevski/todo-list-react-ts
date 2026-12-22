@@ -1,7 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { createAppAsyncThunk } from '@/app/createAppAsyncThunk';
-import type { TodoListFilterValues, TodoListDomainType } from '@/features/todolists/types/todo';
-import { todoListsApi } from '@/features/todolists/api/todoListsApi';
+import type { TodoListFilterValues, TodoListDomainType } from '@/features/todoLists/types/todoList';
+import { todoListsApi } from '@/features/todoLists/api/todoListsApi';
 import { requestError, responseError } from '@/common/utils/thunkErrors';
 import { ResultCode } from '@/common/api/resultCode';
 import { clearDataAC } from '@/common/actions/clearData';
@@ -10,8 +10,6 @@ const initState: Array<TodoListDomainType> = [];
 
 const todoListsSlice = createSlice({
   name: 'todoLists',
-  // The slice is stored under `todos` in the root state: its selectors read it from there
-  reducerPath: 'todos',
   selectors: {
     selectTodoLists: state => state,
   },
@@ -24,26 +22,26 @@ const todoListsSlice = createSlice({
   },
   extraReducers: builder => {
     builder
-      .addCase(fetchTodoLists.fulfilled, (_, action) => {
-        return action.payload.map(todo => ({ ...todo, filter: 'all', entityStatus: 'idle' }));
+      .addCase(fetchTodoListsTC.fulfilled, (_, action) => {
+        return action.payload.map(todoList => ({ ...todoList, filter: 'all', entityStatus: 'idle' }));
       })
       .addCase(addTodoListTC.fulfilled, (state, action) => {
         state.unshift({ ...action.payload, filter: 'all', entityStatus: 'idle' });
       })
-      .addCase(changeTodoListTitleTC.fulfilled, (state, action) => {
+      .addCase(updateTodoListTitleTC.fulfilled, (state, action) => {
         const index = state.findIndex(tl => tl.id === action.payload.id);
         if (index > -1) state[index].title = action.payload.title;
       })
-      .addCase(removeTodoListTC.pending, (state, action) => {
-        const todo = state.find(tl => tl.id === action.meta.arg);
-        if (todo) todo.entityStatus = 'loading';
+      .addCase(deleteTodoListTC.pending, (state, action) => {
+        const todoList = state.find(tl => tl.id === action.meta.arg);
+        if (todoList) todoList.entityStatus = 'loading';
       })
-      .addCase(removeTodoListTC.fulfilled, (state, action) => {
-        return state.filter(todo => todo.id !== action.payload);
+      .addCase(deleteTodoListTC.fulfilled, (state, action) => {
+        return state.filter(todoList => todoList.id !== action.payload);
       })
-      .addCase(removeTodoListTC.rejected, (state, action) => {
-        const todo = state.find(tl => tl.id === action.meta.arg);
-        if (todo) todo.entityStatus = 'idle';
+      .addCase(deleteTodoListTC.rejected, (state, action) => {
+        const todoList = state.find(tl => tl.id === action.meta.arg);
+        if (todoList) todoList.entityStatus = 'idle';
       })
       .addCase(clearDataAC, () => {
         return [];
@@ -57,11 +55,11 @@ export const {
   changeTodoListFilterAC,
 } = todoListsSlice.actions;
 
-export const fetchTodoLists = createAppAsyncThunk(
+export const fetchTodoListsTC = createAppAsyncThunk(
   'todoLists/fetchTodoLists',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await todoListsApi.getTodolists();
+      const response = await todoListsApi.getTodoLists();
 
       return response.data;
     } catch (error) {
@@ -73,7 +71,7 @@ export const addTodoListTC = createAppAsyncThunk(
   'todoLists/addTodoList',
   async (params: string, { rejectWithValue }) => {
     try {
-      const response = await todoListsApi.createTodolist(params);
+      const response = await todoListsApi.createTodoList(params);
 
       if (response.data.resultCode === ResultCode.Success) {
         return response.data.data.item;
@@ -87,11 +85,11 @@ export const addTodoListTC = createAppAsyncThunk(
   },
 );
 
-export const changeTodoListTitleTC = createAppAsyncThunk(
-  'todoLists/changeTodoListTitle',
+export const updateTodoListTitleTC = createAppAsyncThunk(
+  'todoLists/updateTodoListTitle',
   async (params: { id: string, title: string }, { rejectWithValue }) => {
     try {
-      const response = await todoListsApi.updateTodolistTitle(params.id, params.title);
+      const response = await todoListsApi.updateTodoListTitle(params.id, params.title);
 
       if (response.data.resultCode === ResultCode.Success) {
         return params;
@@ -105,11 +103,11 @@ export const changeTodoListTitleTC = createAppAsyncThunk(
   },
 );
 
-export const removeTodoListTC = createAppAsyncThunk(
-  'todoLists/removeTodoList',
+export const deleteTodoListTC = createAppAsyncThunk(
+  'todoLists/deleteTodoList',
   async (params: string, { rejectWithValue }) => {
     try {
-      const response = await todoListsApi.deleteTodolist(params);
+      const response = await todoListsApi.deleteTodoList(params);
 
       if (response.data.resultCode === ResultCode.Success) {
         return params;

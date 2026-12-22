@@ -1,13 +1,13 @@
 import {
   addTodoListTC,
   changeTodoListFilterAC,
-  changeTodoListTitleTC,
-  fetchTodoLists,
-  removeTodoListTC,
+  updateTodoListTitleTC,
+  fetchTodoListsTC,
+  deleteTodoListTC,
   selectTodoLists,
   todoListsReducer
 } from './todoListsSlice';
-import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todolists/types/todo';
+import type { TodoListFilterValues, TodoListDomainType, TodoListType } from '@/features/todoLists/types/todoList';
 import { clearDataAC } from '@/common/actions/clearData';
 import { setupStore } from '@/app/store';
 import { v1 } from 'uuid';
@@ -41,25 +41,25 @@ beforeEach(() => {
 });
 
 test('Todo list is correctly added', () => {
-  const newTodoTitle = "New Todolist";
-  const newTodo: TodoListType = { id: v1(), title: newTodoTitle, addedDate: "", order: 0 };
-  const action = addTodoListTC.fulfilled(newTodo, "request_ID", newTodoTitle);
+  const newTodoListTitle = "New todo list";
+  const newTodoList: TodoListType = { id: v1(), title: newTodoListTitle, addedDate: "", order: 0 };
+  const action = addTodoListTC.fulfilled(newTodoList, "request_ID", newTodoListTitle);
 
   const endState = todoListsReducer(startState, action);
 
   expect(endState.length).toBe(3);
-  expect(endState[0].title).toBe(newTodoTitle);
+  expect(endState[0].title).toBe(newTodoListTitle);
 });
 
 test('Todo list title changes correctly', () => {
-  const newTodolistTitle = "New Todolist";
-  const actionParams = { id: todoListId2, title: newTodolistTitle };
-  const action = changeTodoListTitleTC.fulfilled(actionParams, "request_ID", actionParams);
+  const newTodoListTitle = "New todo list";
+  const actionParams = { id: todoListId2, title: newTodoListTitle };
+  const action = updateTodoListTitleTC.fulfilled(actionParams, "request_ID", actionParams);
 
   const endState = todoListsReducer(startState, action);
 
   expect(endState[0].title).toBe("What to learn");
-  expect(endState[1].title).toBe(newTodolistTitle);
+  expect(endState[1].title).toBe(newTodoListTitle);
 });
 
 test('Todo list filter changes correctly', () => {
@@ -74,7 +74,7 @@ test('Todo list filter changes correctly', () => {
 
 
 test('Todo list is correctly removed', () => {
-  const action = removeTodoListTC.fulfilled(todoListId1, "request_ID", todoListId1);
+  const action = deleteTodoListTC.fulfilled(todoListId1, "request_ID", todoListId1);
 
   const endState = todoListsReducer(startState, action);
 
@@ -83,14 +83,14 @@ test('Todo list is correctly removed', () => {
 });
 
 test('Todo lists are set correctly to app state', () => {
-  const action = fetchTodoLists.fulfilled(startState, "request_ID");
+  const action = fetchTodoListsTC.fulfilled(startState, "request_ID");
   const endState = todoListsReducer([], action);
 
   expect(endState.length).toBe(2);
 });
 
 test('Todo list entity status is set to loading while the todo list is being deleted', () => {
-  const action = removeTodoListTC.pending("request_ID", todoListId2);
+  const action = deleteTodoListTC.pending("request_ID", todoListId2);
   const endState = todoListsReducer(startState, action);
 
   expect(endState[0].entityStatus).toBe("idle");
@@ -98,8 +98,8 @@ test('Todo list entity status is set to loading while the todo list is being del
 });
 
 test('Todo list entity status is reset when deleting the todo list fails', () => {
-  const loadingState = todoListsReducer(startState, removeTodoListTC.pending("request_ID", todoListId2));
-  const action = removeTodoListTC.rejected(null, "request_ID", todoListId2, { message: "Some error" });
+  const loadingState = todoListsReducer(startState, deleteTodoListTC.pending("request_ID", todoListId2));
+  const action = deleteTodoListTC.rejected(null, "request_ID", todoListId2, { message: "Some error" });
   const endState = todoListsReducer(loadingState, action);
 
   expect(endState[1].entityStatus).toBe("idle");
@@ -113,8 +113,8 @@ test('All todo lists are removed when user data is cleared', () => {
 });
 
 test('Todo lists are selected from the root state', () => {
-  // The slice is stored under `todos`, so this also checks its reducerPath
-  const store = setupStore({ todos: startState });
+  // Selectors read the slice from the `todoLists` key of the root state
+  const store = setupStore({ todoLists: startState });
 
   expect(selectTodoLists(store.getState())).toEqual(startState);
 });
