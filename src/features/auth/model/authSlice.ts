@@ -2,6 +2,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { createAppAsyncThunk } from "@/app/createAppAsyncThunk";
 import { authAPI, type LoginParams } from "@/features/auth/api/authApi";
 import { requestError, responseError } from "@/common/utils/thunkErrors";
+import { ResultCode } from "@/common/api/resultCode";
 import { clearDataAC } from "@/common/actions/clearData";
 
 type AuthState = {
@@ -44,7 +45,7 @@ export const loginTC = createAppAsyncThunk(
     try {
       const response = await authAPI.login(params);
 
-      if (response.data.resultCode === 0) {
+      if (response.data.resultCode === ResultCode.Success) {
         return;
       } else {
         return rejectWithValue(responseError(response.data));
@@ -60,7 +61,7 @@ export const logoutTC = createAppAsyncThunk(
   async (_, { dispatch, rejectWithValue }) => {
     try {
       const response = await authAPI.logout();
-      if (response.data.resultCode === 0) {
+      if (response.data.resultCode === ResultCode.Success) {
         dispatch(clearDataAC());
 
         return;

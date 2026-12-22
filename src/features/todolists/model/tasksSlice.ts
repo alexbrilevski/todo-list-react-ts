@@ -10,6 +10,7 @@ import {
 } from './todoListsSlice';
 import { todoListsApi, type UpdateTaskRequestData } from '@/features/todolists/api/todoListsApi';
 import { requestError, responseError } from '@/common/utils/thunkErrors';
+import { ResultCode } from '@/common/api/resultCode';
 import { clearDataAC } from '@/common/actions/clearData';
 
 export type TasksStateType = {
@@ -88,7 +89,7 @@ export const addTaskTC = createAppAsyncThunk(
   async (params: { todoId: string, title: string }, { rejectWithValue }) => {
     try {
       const response = await todoListsApi.createTask(params.todoId, params.title);
-      if (response.data.resultCode === 0) {
+      if (response.data.resultCode === ResultCode.Success) {
         return response.data.data.item;
       } else {
         return rejectWithValue(responseError(response.data));
@@ -112,7 +113,7 @@ export const updateTaskTC = createAppAsyncThunk(
 
     try {
       const response = await todoListsApi.updateTask(params.todoId, params.taskId, updateRequestTaskModel);
-      if (response.data.resultCode === 0) {
+      if (response.data.resultCode === ResultCode.Success) {
         return params;
       } else {
         return rejectWithValue(responseError(response.data));
@@ -128,7 +129,7 @@ export const deleteTaskTC = createAppAsyncThunk(
   async (params: { todoId: string, taskId: string }, { rejectWithValue }) => {
     try {
       const response = await todoListsApi.deleteTask(params.todoId, params.taskId);
-      if (response.data.resultCode === 0) {
+      if (response.data.resultCode === ResultCode.Success) {
         return params;
       } else {
         return rejectWithValue(responseError(response.data));
