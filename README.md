@@ -28,8 +28,9 @@ Built with React 19, TypeScript, Redux Toolkit and Material UI, with components 
 
 - State is split into Redux Toolkit slices, one per area (app, auth, todo lists, tasks). Components read it through named slice selectors and the typed `useAppSelector` and `useAppDispatch` hooks.
 - Server requests are async thunks created with a typed `createAppAsyncThunk`. The app slice tracks the loading status and errors of every request with `isPending`, `isFulfilled` and `isRejected` matchers, so thunks don't dispatch status actions themselves.
+- Routes are declared in `App` with `PATH` constants. A `ProtectedRoute` wrapper sends logged-out users to the login page and logged-in users away from it.
 - `memo` and `useCallback` limit re-renders of lists and tasks.
-- Slices have unit tests, and components have snapshot tests.
+- Slices have unit tests, components have snapshot tests, and routing has render tests.
 - Storybook stories also run as browser tests through the Vitest addon.
 
 ## Getting started
@@ -81,7 +82,8 @@ src/
   common/              code shared across features
     actions/           actions shared by several slices (clearData on logout)
     api/               axios instance, response types and result codes
-    components/        reusable UI components with their tests (AddItemForm, EditableSpan)
+    components/        reusable UI components with their tests (AddItemForm, EditableSpan, ProtectedRoute)
+    routing/           route paths (PATH)
     types/             shared types
     utils/             helpers that turn failed requests into thunk rejection values
   features/            one folder per feature

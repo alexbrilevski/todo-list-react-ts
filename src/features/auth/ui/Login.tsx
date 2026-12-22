@@ -1,4 +1,3 @@
-import { Navigate } from "react-router-dom";
 import {
   Button,
   Checkbox,
@@ -10,8 +9,8 @@ import {
   TextField
 } from "@mui/material";
 import { useFormik, type FormikHelpers } from "formik";
-import { useAppSelector, useAppDispatch } from "@/app/hooks";
-import { loginTC, selectIsLoggedIn } from "@/features/auth/model/authSlice";
+import { useAppDispatch } from "@/app/hooks";
+import { loginTC } from "@/features/auth/model/authSlice";
 
 type FormValues = {
   email: string,
@@ -22,7 +21,6 @@ type FormValues = {
 type LoginError = Partial<FormValues>;
 
 const Login = () => {
-  const isLoggedIn = useAppSelector(selectIsLoggedIn);
   const dispatch = useAppDispatch();
 
   const formik = useFormik({
@@ -57,10 +55,6 @@ const Login = () => {
       }
     },
   });
-
-  if (isLoggedIn) {
-    return <Navigate to="/" />
-  }
 
   return (
     <Grid container style={{ justifyContent: "center" }}>
