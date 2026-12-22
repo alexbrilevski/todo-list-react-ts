@@ -9,7 +9,7 @@ const renderApp = (path: string, isLoggedIn: boolean) => {
   const store = setupStore({
     app: { isInitialized: true, status: "idle", error: null },
     auth: { isLoggedIn },
-    todos: [
+    todoLists: [
       { id: "todoId1", title: "What to learn", addedDate: "", order: 0, filter: "all", entityStatus: "idle" },
     ],
     tasks: { todoId1: [] },

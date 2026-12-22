@@ -1,15 +1,15 @@
 import { memo, useCallback, type FC } from 'react';
-import { TaskStatuses, type TaskStatus, type DomainTask } from '@/features/todolists/types/task';
-import type { TodoListDomainType, TodoListFilterValues } from '@/features/todolists/types/todo';
+import { TaskStatuses, type TaskStatus, type TaskDomainType } from '@/features/todoLists/types/task';
+import type { TodoListDomainType, TodoListFilterValues } from '@/features/todoLists/types/todoList';
 import AddItemForm from '@/common/components/AddItemForm/AddItemForm';
 import Task from './Task/Task';
 import EditableSpan from '@/common/components/EditableSpan/EditableSpan';
 import { Button, IconButton } from '@mui/material';
 import { Delete } from '@mui/icons-material';
 
-type ToDoListProps = {
-  todo: TodoListDomainType,
-  tasks: Array<DomainTask>,
+type TodoListProps = {
+  todoList: TodoListDomainType,
+  tasks: Array<TaskDomainType>,
   changeTodoListTitle: (id: string, title: string) => void
   removeTodoList: (id: string) => void,
   addTask: (id: string, title: string) => void,
@@ -19,8 +19,8 @@ type ToDoListProps = {
   changeFilter: (id: string, filter: TodoListFilterValues) => void,
 };
 
-const ToDoList: FC<ToDoListProps> = memo(({
-  todo,
+const TodoList: FC<TodoListProps> = memo(({
+  todoList,
   tasks,
   changeTodoListTitle,
   removeTodoList,
@@ -30,7 +30,7 @@ const ToDoList: FC<ToDoListProps> = memo(({
   removeTask,
   changeFilter,
 }) => {
-  const { id, title, filter, entityStatus } = todo;
+  const { id, title, filter, entityStatus } = todoList;
 
   const onAddTask = useCallback((title: string) => {
     addTask(id, title);
@@ -106,4 +106,4 @@ const ToDoList: FC<ToDoListProps> = memo(({
   );
 });
 
-export default ToDoList;
+export default TodoList;

@@ -1,32 +1,32 @@
 import { useCallback, useEffect, type FC } from "react";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
-import type { TodoListFilterValues } from "@/features/todolists/types/todo";
+import type { TodoListFilterValues } from "@/features/todoLists/types/todoList";
 import {
   addTaskTC,
   deleteTaskTC,
-  fetchTasks,
+  fetchTasksTC,
   selectTasks,
   updateTaskTC,
-} from "@/features/todolists/model/tasksSlice";
-import type { TaskStatus } from "@/features/todolists/types/task";
+} from "@/features/todoLists/model/tasksSlice";
+import type { TaskStatus } from "@/features/todoLists/types/task";
 import {
   addTodoListTC,
   changeTodoListFilterAC,
-  changeTodoListTitleTC,
-  fetchTodoLists,
-  removeTodoListTC,
+  updateTodoListTitleTC,
+  fetchTodoListsTC,
+  deleteTodoListTC,
   selectTodoLists,
-} from "@/features/todolists/model/todoListsSlice";
+} from "@/features/todoLists/model/todoListsSlice";
 import { Grid, Paper } from "@mui/material";
-import ToDoList from "./ToDoList";
+import TodoList from "./TodoList";
 import AddItemForm from "@/common/components/AddItemForm/AddItemForm";
 
-type ToDoListsListProps = {
+type TodoListsListProps = {
   isDemo?: boolean,
 };
 
-const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
-  const todos = useAppSelector(selectTodoLists);
+const TodoListsList: FC<TodoListsListProps> = ({ isDemo = false }) => {
+  const todoLists = useAppSelector(selectTodoLists);
   const tasks = useAppSelector(selectTasks);
   const dispatch = useAppDispatch();
 
@@ -34,10 +34,10 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
     if (isDemo) return;
 
     const loadTodoListsWithTasks = async () => {
-      const action = await dispatch(fetchTodoLists());
+      const action = await dispatch(fetchTodoListsTC());
 
-      if (fetchTodoLists.fulfilled.match(action)) {
-        action.payload.forEach(todo => dispatch(fetchTasks(todo.id)));
+      if (fetchTodoListsTC.fulfilled.match(action)) {
+        action.payload.forEach(todoList => dispatch(fetchTasksTC(todoList.id)));
       }
     };
 
@@ -49,7 +49,7 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
   }, [dispatch]);
 
   const changeTodoListTitle = useCallback((id: string, title: string) => {
-    dispatch(changeTodoListTitleTC({id, title}));
+    dispatch(updateTodoListTitleTC({id, title}));
   }, [dispatch]);
 
   const changeTodoListFilter = useCallback((id: string, filter: TodoListFilterValues) => {
@@ -57,23 +57,23 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
   }, [dispatch]);
 
   const removeTodoList = useCallback((id: string) => {
-    dispatch(removeTodoListTC(id));
+    dispatch(deleteTodoListTC(id));
   }, [dispatch]);
 
-  const addTask = useCallback((todoId: string, title: string) => {
-    dispatch(addTaskTC({ todoId, title }));
+  const addTask = useCallback((todoListId: string, title: string) => {
+    dispatch(addTaskTC({ todoListId, title }));
   }, [dispatch]);
 
-  const changeTaskTitle = useCallback((todoId: string, taskId: string, title: string) => {
-    dispatch(updateTaskTC({ todoId, taskId, model: { title } }));
+  const changeTaskTitle = useCallback((todoListId: string, taskId: string, title: string) => {
+    dispatch(updateTaskTC({ todoListId, taskId, model: { title } }));
   }, [dispatch]);
 
-  const changeTaskStatus = useCallback((todoId: string, taskId: string, status: TaskStatus) => {
-    dispatch(updateTaskTC({ todoId, taskId, model: { status } }));
+  const changeTaskStatus = useCallback((todoListId: string, taskId: string, status: TaskStatus) => {
+    dispatch(updateTaskTC({ todoListId, taskId, model: { status } }));
   }, [dispatch]);
 
-  const removeTask = useCallback((todoId: string, taskId: string) => {
-    dispatch(deleteTaskTC({ todoId, taskId }));
+  const removeTask = useCallback((todoListId: string, taskId: string) => {
+    dispatch(deleteTaskTC({ todoListId, taskId }));
   }, [dispatch]);
 
   return (
@@ -82,13 +82,13 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
         <AddItemForm addItem={addTodoList} />
       </Grid>
       <Grid container spacing={3} style={{ padding: "20px" }}>
-        {todos.map(todo => {
+        {todoLists.map(todoList => {
           return (
-            <Grid key={todo.id}>
+            <Grid key={todoList.id}>
               <Paper style={{ padding: "10px" }}>
-                <ToDoList
-                  todo={todo}
-                  tasks={tasks[todo.id]}
+                <TodoList
+                  todoList={todoList}
+                  tasks={tasks[todoList.id]}
                   changeTodoListTitle={changeTodoListTitle}
                   removeTodoList={removeTodoList}
                   addTask={addTask}
@@ -106,4 +106,4 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
   );
 };
 
-export default ToDoListsList;
+export default TodoListsList;

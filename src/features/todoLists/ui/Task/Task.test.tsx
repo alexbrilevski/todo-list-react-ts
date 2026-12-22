@@ -1,10 +1,10 @@
 import { render } from "@testing-library/react";
 import Task from "./Task";
-import { TaskPriorities, TaskStatuses, type DomainTask } from "@/features/todolists/types/task";
+import { TaskPriorities, TaskStatuses, type TaskDomainType } from "@/features/todoLists/types/task";
 
 describe('Task component', () => {
   it("Completed state matches the snapshot", () => {
-    const mockTask: DomainTask = {
+    const mockTask: TaskDomainType = {
       id: "t1", title: "Title", todoListId: "td1", description: "",
       status: TaskStatuses.Completed, priority: TaskPriorities.Low,
       startDate: "", deadline: "", addedDate: "", order: 0, entityStatus: "idle",
@@ -22,7 +22,7 @@ describe('Task component', () => {
   });
 
   it("Active state matches the snapshot", () => {
-    const mockTask: DomainTask = {
+    const mockTask: TaskDomainType = {
       id: "t1", title: "Title", todoListId: "td1", description: "",
       status: TaskStatuses.New, priority: TaskPriorities.Low,
       startDate: "", deadline: "", addedDate: "", order: 0, entityStatus: "idle",

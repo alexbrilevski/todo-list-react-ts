@@ -1,14 +1,14 @@
 import { memo, useCallback, type FC, type ChangeEvent } from 'react';
-import { TaskStatuses, type TaskStatus, type DomainTask } from '@/features/todolists/types/task';
+import { TaskStatuses, type TaskStatus, type TaskDomainType } from '@/features/todoLists/types/task';
 import EditableSpan from '@/common/components/EditableSpan/EditableSpan';
 import { Checkbox, IconButton } from '@mui/material';
 import { Delete } from '@mui/icons-material';
 
 type TaskProps = {
-  task: DomainTask,
-  changeTaskTitle: (todoId: string, id: string, title: string) => void,
-  changeTaskStatus: (todoId: string, id: string, status: TaskStatus) => void,
-  removeTask: (todoId: string, id: string) => void,
+  task: TaskDomainType,
+  changeTaskTitle: (todoListId: string, id: string, title: string) => void,
+  changeTaskStatus: (todoListId: string, id: string, status: TaskStatus) => void,
+  removeTask: (todoListId: string, id: string) => void,
 };
 
 const Task: FC<TaskProps> = memo(({

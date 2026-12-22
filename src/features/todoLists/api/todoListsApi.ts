@@ -1,7 +1,7 @@
 import { baseInstance } from '@/common/api/instance';
 import type { ResponseData } from '@/common/api/types';
-import type { TodoListType } from '@/features/todolists/types/todo';
-import type { TaskType, TaskPriority, TaskStatus } from '@/features/todolists/types/task';
+import type { TodoListType } from '@/features/todoLists/types/todoList';
+import type { TaskType, TaskPriority, TaskStatus } from '@/features/todoLists/types/task';
 
 type GetTasksResponseData = {
   items: Array<TaskType>,
@@ -19,21 +19,21 @@ export type UpdateTaskRequestData = {
 };
 
 export const todoListsApi = {
-  getTodolists() {
+  getTodoLists() {
     return baseInstance
       .get<Array<TodoListType>>('todo-lists');
   },
-  createTodolist(title: string) {
+  createTodoList(title: string) {
     const payload = { title };
 
     return baseInstance
       .post<ResponseData<{ item: TodoListType }>>('todo-lists', payload);
   },
-  deleteTodolist(id: string) {
+  deleteTodoList(id: string) {
     return baseInstance
       .delete<ResponseData>(`todo-lists/${id}`);
   },
-  updateTodolistTitle(id: string, title: string) {
+  updateTodoListTitle(id: string, title: string) {
     const payload = { title };
 
     return baseInstance

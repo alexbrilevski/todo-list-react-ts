@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { todoListsApi, type UpdateTaskRequestData } from './todoListsApi';
-import type { TaskPriority, TaskStatus } from '@/features/todolists/types/task';
+import type { TaskPriority, TaskStatus } from '@/features/todoLists/types/task';
 
 export default {
   title: 'TodoList/API',
 };
 
-export const GetTodolists = () => {
+export const GetTodoLists = () => {
   const [state, setState] = useState<string | null>(null);
 
   useEffect(() => {
-    todoListsApi.getTodolists().then(response => {
+    todoListsApi.getTodoLists().then(response => {
       console.log('Data log - fetch todo lists data', response);
       setState(JSON.stringify(response.data));
     });
@@ -19,26 +19,26 @@ export const GetTodolists = () => {
   return <div>{state}</div>;
 };
 
-export const CreateTodolist = () => {
-  const [newToDoListTitle, setNewToDoListTitle] = useState<string>('');
+export const CreateTodoList = () => {
+  const [newTodoListTitle, setNewTodoListTitle] = useState<string>('');
   const [state, setState] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (newToDoListTitle.trim() !== '') {
-      todoListsApi.createTodolist(newToDoListTitle).then(response => {
+    if (newTodoListTitle.trim() !== '') {
+      todoListsApi.createTodoList(newTodoListTitle).then(response => {
         console.log('Data log - create todo list', response);
         setState(JSON.stringify(response.data));
         inputRef.current!.value = '';
       });
     }
-  }, [newToDoListTitle]);
+  }, [newTodoListTitle]);
 
-  const onCreateNewToDo = () => {
+  const onCreateTodoList = () => {
     const value = inputRef.current?.value;
 
     if (value) {
-      setNewToDoListTitle(value);
+      setNewTodoListTitle(value);
     }
   };
 
@@ -49,21 +49,21 @@ export const CreateTodolist = () => {
           ref={inputRef}
           placeholder={"New Todo List Title"}
         />
-        <button onClick={onCreateNewToDo}>Create new To Do</button>
+        <button onClick={onCreateTodoList}>Create new To Do</button>
       </div>
       <div>{state}</div>
     </>
   );
 };
 
-export const DeleteTodolist = () => {
+export const DeleteTodoList = () => {
   const [todoListId, setTodoListId] = useState<string>('');
   const [state, setState] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (todoListId.trim() !== '') {
-      todoListsApi.deleteTodolist(todoListId).then(response => {
+      todoListsApi.deleteTodoList(todoListId).then(response => {
         console.log('Data log - remove todo list', response);
         setState(JSON.stringify(response.data));
         inputRef.current!.value = '';
@@ -72,7 +72,7 @@ export const DeleteTodolist = () => {
   }, [todoListId]);
 
 
-  const onDeleteToDo = () => {
+  const onDeleteTodoList = () => {
     const value = inputRef.current?.value;
 
     if (value) {
@@ -87,37 +87,37 @@ export const DeleteTodolist = () => {
           ref={inputRef}
           placeholder={"Todo List ID"}
         />
-        <button onClick={onDeleteToDo}>Delete To Do</button>
+        <button onClick={onDeleteTodoList}>Delete To Do</button>
       </div>
       <div>{state}</div>
     </>
   );
 };
 
-export const UpdateTodolistTitle = () => {
+export const UpdateTodoListTitle = () => {
   const [todoListId, setTodoListId] = useState<string>('');
   const [title, setTitle] = useState<string>('');
   const [state, setState] = useState<string | null>(null);
-  const todoIdRef = useRef<HTMLInputElement | null>(null);
+  const todoListIdRef = useRef<HTMLInputElement | null>(null);
   const newTitleRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (todoListId.trim() !== '' && title.trim() !== '') {
-      todoListsApi.updateTodolistTitle(todoListId, title).then(response => {
+      todoListsApi.updateTodoListTitle(todoListId, title).then(response => {
         console.log('Data log - update todo list title', response);
         setState(JSON.stringify(response.data));
-        todoIdRef.current!.value = '';
+        todoListIdRef.current!.value = '';
         newTitleRef.current!.value = '';
       });
     }
   }, [todoListId, title]);
 
-  const onUpdateToDoTitle = () => {
-    const todoIdValue = todoIdRef.current?.value;
+  const onUpdateTodoListTitle = () => {
+    const todoListIdValue = todoListIdRef.current?.value;
     const titleValue = newTitleRef.current?.value;
 
-    if (todoIdValue) {
-      setTodoListId(todoIdValue);
+    if (todoListIdValue) {
+      setTodoListId(todoListIdValue);
     }
 
     if (titleValue) {
@@ -129,14 +129,14 @@ export const UpdateTodolistTitle = () => {
     <>
       <div>
         <input
-          ref={todoIdRef}
+          ref={todoListIdRef}
           placeholder={"Todo List ID"}
         />
         <input
           ref={newTitleRef}
           placeholder={"New Title"}
         />
-        <button onClick={onUpdateToDoTitle}>Update To Do Title</button>
+        <button onClick={onUpdateTodoListTitle}>Update To Do Title</button>
       </div>
       <div>{state}</div>
     </>
@@ -184,7 +184,7 @@ export const CreateNewTask = () => {
   const [todoListId, setTodoListId] = useState<string>('');
   const [title, setTitle] = useState<string>('');
   const [state, setState] = useState<string | null>(null);
-  const todoIdRef = useRef<HTMLInputElement | null>(null);
+  const todoListIdRef = useRef<HTMLInputElement | null>(null);
   const newTitleRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -192,18 +192,18 @@ export const CreateNewTask = () => {
       todoListsApi.createTask(todoListId, title).then(response => {
         console.log('Data log - create task', response);
         setState(JSON.stringify(response.data));
-        todoIdRef.current!.value = '';
+        todoListIdRef.current!.value = '';
         newTitleRef.current!.value = '';
       });
     }
   }, [todoListId, title]);
 
   const onCreateTask = () => {
-    const todoIdValue = todoIdRef.current?.value;
+    const todoListIdValue = todoListIdRef.current?.value;
     const titleValue = newTitleRef.current?.value;
 
-    if (todoIdValue) {
-      setTodoListId(todoIdValue);
+    if (todoListIdValue) {
+      setTodoListId(todoListIdValue);
     }
 
     if (titleValue) {
@@ -215,7 +215,7 @@ export const CreateNewTask = () => {
     <>
       <div>
         <input
-          ref={todoIdRef}
+          ref={todoListIdRef}
           placeholder={"Todo List ID"}
         />
         <input
@@ -233,7 +233,7 @@ export const DeleteTask = () => {
   const [todoListId, setTodoListId] = useState<string>('');
   const [taskId, setTaskId] = useState<string>('');
   const [state, setState] = useState<string | null>(null);
-  const todoIdRef = useRef<HTMLInputElement | null>(null);
+  const todoListIdRef = useRef<HTMLInputElement | null>(null);
   const taskIdRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -241,18 +241,18 @@ export const DeleteTask = () => {
       todoListsApi.deleteTask(todoListId, taskId).then(response => {
         console.log('Data log - delete task', response);
         setState(JSON.stringify(response.data));
-        todoIdRef.current!.value = '';
+        todoListIdRef.current!.value = '';
         taskIdRef.current!.value = '';
       });
     }
   }, [todoListId, taskId]);
 
   const onDeleteTask = () => {
-    const todoIdValue = todoIdRef.current?.value;
+    const todoListIdValue = todoListIdRef.current?.value;
     const taskIdValue = taskIdRef.current?.value;
 
-    if (todoIdValue) {
-      setTodoListId(todoIdValue);
+    if (todoListIdValue) {
+      setTodoListId(todoListIdValue);
     }
 
     if (taskIdValue) {
@@ -264,7 +264,7 @@ export const DeleteTask = () => {
     <>
       <div>
         <input
-          ref={todoIdRef}
+          ref={todoListIdRef}
           placeholder={"Todo List ID"}
         />
         <input
@@ -291,7 +291,7 @@ export const UpdateTask = () => {
   const [taskId, setTaskId] = useState<string>('');
   const [task, setTask] = useState<UpdateTaskRequestData>(initTaskState);
   const [state, setState] = useState<string | null>(null);
-  const todoIdRef = useRef<HTMLInputElement | null>(null);
+  const todoListIdRef = useRef<HTMLInputElement | null>(null);
   const taskIdRef = useRef<HTMLInputElement | null>(null);
   const newTitleRef = useRef<HTMLInputElement | null>(null);
   const newDescriptionRef = useRef<HTMLInputElement | null>(null);
@@ -305,7 +305,7 @@ export const UpdateTask = () => {
       todoListsApi.updateTask(todoListId, taskId, task).then(response => {
         console.log('Data log - create task', response);
         setState(JSON.stringify(response.data));
-        todoIdRef.current!.value = '';
+        todoListIdRef.current!.value = '';
         taskIdRef.current!.value = '';
         newTitleRef.current!.value = '';
         newDescriptionRef.current!.value = '';
@@ -317,7 +317,7 @@ export const UpdateTask = () => {
   }, [todoListId, taskId, task]);
 
   const onUpdateTask = () => {
-    const todoIdValue = todoIdRef.current?.value;
+    const todoListIdValue = todoListIdRef.current?.value;
     const taskIdValue = taskIdRef.current?.value;
     const titleValue = newTitleRef.current?.value;
     const descriptionValue = newDescriptionRef.current?.value;
@@ -326,8 +326,8 @@ export const UpdateTask = () => {
     const startDateValue = newStartDateRef.current?.value;
     const deadlineValue = newDeadlineRef.current?.value;
 
-    if (todoIdValue) {
-      setTodoListId(todoIdValue);
+    if (todoListIdValue) {
+      setTodoListId(todoListIdValue);
     }
 
     if (taskIdValue) {
@@ -357,7 +357,7 @@ export const UpdateTask = () => {
     <>
       <div>
         <input
-          ref={todoIdRef}
+          ref={todoListIdRef}
           placeholder={"Todo List ID"}
         />
         <input
