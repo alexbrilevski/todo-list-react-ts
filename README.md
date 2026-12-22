@@ -52,7 +52,11 @@ yarn dev
 
 Open `http://localhost:3000` and log in as `test@example.com` with the password `test`.
 
-The API address is set in `src/common/api/instance.ts`.
+The client talks to `http://localhost:5000/api/v1/` by default. To use another API address, copy `.env.example` to `.env.local` and set `VITE_API_URL`:
+
+```bash
+cp .env.example .env.local
+```
 
 ## Scripts
 
@@ -76,7 +80,7 @@ src/
     components/        app-wide components (AppHeader, ErrorSnackbar)
   common/              code shared across features
     actions/           actions shared by several slices (clearData on logout)
-    api/               axios instance and common response types
+    api/               axios instance, response types and result codes
     components/        reusable UI components with their tests (AddItemForm, EditableSpan)
     types/             shared types
     utils/             helpers that turn failed requests into thunk rejection values

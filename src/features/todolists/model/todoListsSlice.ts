@@ -3,6 +3,7 @@ import { createAppAsyncThunk } from '@/app/createAppAsyncThunk';
 import type { TodoListFilterValues, TodoListDomainType } from '@/features/todolists/types/todo';
 import { todoListsApi } from '@/features/todolists/api/todoListsApi';
 import { requestError, responseError } from '@/common/utils/thunkErrors';
+import { ResultCode } from '@/common/api/resultCode';
 import { clearDataAC } from '@/common/actions/clearData';
 
 const initState: Array<TodoListDomainType> = [];
@@ -74,7 +75,7 @@ export const addTodoListTC = createAppAsyncThunk(
     try {
       const response = await todoListsApi.createTodolist(params);
 
-      if (response.data.resultCode === 0) {
+      if (response.data.resultCode === ResultCode.Success) {
         return response.data.data.item;
       } else {
         return rejectWithValue(responseError(response.data));
@@ -92,7 +93,7 @@ export const changeTodoListTitleTC = createAppAsyncThunk(
     try {
       const response = await todoListsApi.updateTodolistTitle(params.id, params.title);
 
-      if (response.data.resultCode === 0) {
+      if (response.data.resultCode === ResultCode.Success) {
         return params;
       } else {
         return rejectWithValue(responseError(response.data));
@@ -110,7 +111,7 @@ export const removeTodoListTC = createAppAsyncThunk(
     try {
       const response = await todoListsApi.deleteTodolist(params);
 
-      if (response.data.resultCode === 0) {
+      if (response.data.resultCode === ResultCode.Success) {
         return params;
       } else {
         return rejectWithValue(responseError(response.data));
