@@ -18,7 +18,7 @@ const App: FC<AppProps> = ({ isDemo = false }) => {
 
   useEffect(() => {
     if (!isDemo) dispatch(initializeAppTC());
-  }, []);
+  }, [dispatch, isDemo]);
 
   if (!isInitialized) {
     return (

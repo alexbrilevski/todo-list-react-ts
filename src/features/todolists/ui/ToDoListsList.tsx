@@ -45,39 +45,39 @@ const ToDoListsList: FC<ToDoListsListProps> = ({ isDemo = false }) => {
     };
 
     loadTodoListsWithTasks();
-  }, [isDemo, isLoggedIn]);
+  }, [dispatch, isDemo, isLoggedIn]);
 
   const addTodoList = useCallback((title: string) => {
     dispatch(addTodoListTC(title));
-  }, []);
+  }, [dispatch]);
 
   const changeTodoListTitle = useCallback((id: string, title: string) => {
     dispatch(changeTodoListTitleTC({id, title}));
-  }, []);
+  }, [dispatch]);
 
   const changeTodoListFilter = useCallback((id: string, filter: TodoListFilterValues) => {
     dispatch(changeTodoListFilterAC({id, filter}));
-  }, []);
+  }, [dispatch]);
 
   const removeTodoList = useCallback((id: string) => {
     dispatch(removeTodoListTC(id));
-  }, []);
+  }, [dispatch]);
 
   const addTask = useCallback((todoId: string, title: string) => {
     dispatch(addTaskTC({ todoId, title }));
-  }, []);
+  }, [dispatch]);
 
   const changeTaskTitle = useCallback((todoId: string, taskId: string, title: string) => {
     dispatch(updateTaskTC({ todoId, taskId, model: { title } }));
-  }, []);
+  }, [dispatch]);
 
   const changeTaskStatus = useCallback((todoId: string, taskId: string, status: TaskStatus) => {
     dispatch(updateTaskTC({ todoId, taskId, model: { status } }));
-  }, []);
+  }, [dispatch]);
 
   const removeTask = useCallback((todoId: string, taskId: string) => {
     dispatch(deleteTaskTC({ todoId, taskId }));
-  }, []);
+  }, [dispatch]);
 
   if (!isLoggedIn) {
     return <Navigate to="/login" />;
