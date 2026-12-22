@@ -39,7 +39,7 @@ exports[`AddItemForm component > Matches the snapshot 1`] = `
       </div>
     </div>
     <button
-      class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-23key4-MuiButtonBase-root-MuiIconButton-root"
+      class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeMedium css-nm0ha9-MuiButtonBase-root-MuiIconButton-root"
       tabindex="0"
       type="button"
     >
