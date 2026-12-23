@@ -11,11 +11,11 @@ type GetTasksResponseData = {
 
 export type UpdateTaskRequestData = {
   title: string,
-  description: string,
+  description: string | null,
   status: TaskStatus,
   priority: TaskPriority,
-  startDate: string,
-  deadline: string,
+  startDate: string | null,
+  deadline: string | null,
 };
 
 export const todoListsApi = {

@@ -23,12 +23,12 @@ export type TaskType = {
   id: string,
   todoListId: string,
   title: string,
-  description: string,
+  description: string | null,
   status: TaskStatus,
   priority: TaskPriority,
   addedDate: string,
-  startDate: string,
-  deadline: string,
+  startDate: string | null,
+  deadline: string | null,
   order: number,
 };
 
