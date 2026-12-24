@@ -11,7 +11,7 @@ const AppHeader: FC = () => {
 
   const onLogoutClick = useCallback(() => {
     dispatch(logoutTC());
-  }, []);
+  }, [dispatch]);
 
   return (
     <AppBar position="static">

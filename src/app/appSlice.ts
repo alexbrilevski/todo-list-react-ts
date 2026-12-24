@@ -3,6 +3,7 @@ import { createAppAsyncThunk } from "./createAppAsyncThunk";
 import { authAPI } from "@/features/auth/api/authApi";
 import type { RequestStatus } from "@/common/types/requestStatus";
 import { getThunkErrorMessage, requestError } from "@/common/utils/thunkErrors";
+import { ResultCode } from "@/common/api/resultCode";
 import { setIsLoggedInAC } from "@/features/auth/model/authSlice";
 
 export type AppState = {
@@ -65,7 +66,7 @@ export const initializeAppTC = createAppAsyncThunk(
     try {
       const response = await authAPI.me();
 
-      if (response.data.resultCode === 0) {
+      if (response.data.resultCode === ResultCode.Success) {
         dispatch(setIsLoggedInAC(true));
 
         return;

@@ -3,7 +3,7 @@ import { v1 } from "uuid";
 import { Provider } from "react-redux";
 import { HashRouter } from "react-router-dom";
 import { setupStore, type RootState } from "./store";
-import { TaskPriorities, TaskStatuses } from "@/features/todolists/types/task";
+import { TaskPriorities, TaskStatuses } from "@/features/todoLists/types/task";
 
 import App from "./App";
 
@@ -16,7 +16,7 @@ const mockPreloadedState: RootState = {
   auth: {
     isLoggedIn: true,
   },
-  todos: [
+  todoLists: [
     {
       id: "todolistId1",
       title: "What to Learn",

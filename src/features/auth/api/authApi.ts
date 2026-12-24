@@ -11,11 +11,11 @@ export type LoginParams = {
 export const authAPI = {
   me() {
     return baseInstance
-      .get<ResponseData<{id: number, email: string, login: string}>>('auth/me');
+      .get<ResponseData<{id: string, email: string, login: string}>>('auth/me');
   },
   login(payload: LoginParams) {
     return baseInstance
-      .post<ResponseData<{userId?: number}>>('auth/login', payload);
+      .post<ResponseData<{userId?: string}>>('auth/login', payload);
   },
   logout() {
     return baseInstance

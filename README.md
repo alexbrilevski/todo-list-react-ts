@@ -2,7 +2,7 @@
 
 A task manager with multiple to-do lists, inline editing and authentication.
 
-Built with React 19, TypeScript, Redux and Material UI, with components documented in Storybook and a [backend](https://github.com/alexbrilevski/todo-list-backend) on Express and MongoDB.
+Built with React 19, TypeScript, Redux Toolkit and Material UI, with components documented in Storybook and a [backend](https://github.com/alexbrilevski/todo-list-backend) on Express and MongoDB.
 
 ## Features
 
@@ -17,7 +17,7 @@ Built with React 19, TypeScript, Redux and Material UI, with components document
 | Area | Tools |
 |---|---|
 | UI | React 19, TypeScript, Material UI |
-| State | Redux, Redux Thunk |
+| State | Redux Toolkit, React Redux |
 | Forms | Formik |
 | Routing | React Router 7 |
 | HTTP | Axios |
@@ -26,9 +26,11 @@ Built with React 19, TypeScript, Redux and Material UI, with components document
 
 ## Implementation notes
 
-- Reducers, actions and thunks are fully typed, with typed `useAppSelector` and `useAppDispatch` hooks.
+- State is split into Redux Toolkit slices, one per area (app, auth, todo lists, tasks). Components read it through named slice selectors and the typed `useAppSelector` and `useAppDispatch` hooks.
+- Server requests are async thunks created with a typed `createAppAsyncThunk`. The app slice tracks the loading status and errors of every request with `isPending`, `isFulfilled` and `isRejected` matchers, so thunks don't dispatch status actions themselves.
+- Routes are declared in `App` with `PATH` constants. A `ProtectedRoute` wrapper sends logged-out users to the login page and logged-in users away from it.
 - `memo` and `useCallback` limit re-renders of lists and tasks.
-- Reducers have unit tests, and components have snapshot tests.
+- Slices have unit tests, components have snapshot tests, and routing has render tests.
 - Storybook stories also run as browser tests through the Vitest addon.
 
 ## Getting started
@@ -51,7 +53,11 @@ yarn dev
 
 Open `http://localhost:3000` and log in as `test@example.com` with the password `test`.
 
-The API address is set in `src/api/todoListsApi.ts`.
+The client talks to `http://localhost:5000/api/v1/` by default. To use another API address, copy `.env.example` to `.env.local` and set `VITE_API_URL`:
+
+```bash
+cp .env.example .env.local
+```
 
 ## Scripts
 
@@ -70,24 +76,26 @@ Storybook tests need a browser: run `yarn playwright install chromium` once.
 
 ```
 src/
-  app/                 root App component, store, typed hooks, app-level reducer
+  app/                 root App component, store, typed hooks and createAppAsyncThunk,
+                       app slice (initialization, request status and errors)
     components/        app-wide components (AppHeader, ErrorSnackbar)
   common/              code shared across features
-    api/               axios instance and common response types
-    components/        reusable UI components with their tests (AddItemForm, EditableSpan)
+    actions/           actions shared by several slices (clearData on logout)
+    api/               axios instance, response types and result codes
+    components/        reusable UI components with their tests (AddItemForm, EditableSpan, ProtectedRoute)
+    routing/           route paths (PATH)
     types/             shared types
-    utils/             error handling helpers
+    utils/             helpers that turn failed requests into thunk rejection values
   features/            one folder per feature
     auth/
       api/             auth API requests
-      model/           reducer and thunks
+      model/           auth slice, thunks and tests
       ui/              Login page
-    todolists/
-      api/             todolists and tasks API requests
-      model/           reducers, thunks and reducer tests
-      types/           todolist and task types
-      ui/              todolists page, ToDoList and Task components (+ tests)
-  stories/             Storybook stories
+    todoLists/
+      api/             todo lists and tasks API requests
+      model/           todo lists and tasks slices, thunks and tests
+      types/           todo list and task types
+      ui/              todo lists page, TodoList and Task components (+ tests)
   tests/               test setup
 ```
 
